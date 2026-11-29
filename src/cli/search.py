@@ -9,7 +9,6 @@ load_dotenv()
 
 
 COLLECTION = "movies_new"
-DENSE_MODEL = "intfloat/multilingual-e5-small"
 BM25_MODEL = "qdrant/bm25"
 
 
