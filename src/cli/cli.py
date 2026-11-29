@@ -21,47 +21,51 @@ llm = ollama.Client(
 )
 
 
-def ask_model(system_prompt: str, user_query: str) -> str:
-    """Send the prompt to the model through the ollama library and return the answer text."""
-    response = llm.chat(
-        model=OLLAMA_MODEL,
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_query},
-        ],
-        think=False,
-        options={"temperature": 0},
-    )
+# Shown when the model's citations don't match the sources found for this request.
+UNCERTAIN = "I'm not sure about the answer: the model could not back it up with the found sources."
+
+
+def ask_model(messages: list[dict]) -> str:
+    """Send the chat to the model through the ollama library and return the answer text."""
+    response = llm.chat(model=OLLAMA_MODEL, messages=messages, think=False, options={"temperature": 0})
     return response.message.content or ""
 
 
-def check_answer(answer: str, num_sources: int) -> str:
-    """Accept the model's answer only if it is a clean refusal or cites real sources.
+def parse_citations(answer: str) -> set[int]:
+    """Extract cited source ids from the answer: "Memento [2], see also [4]" -> {2, 4}."""
+    return {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
 
-    Anything else (empty text, no citations, a citation like [7] when there are only
-    5 sources) is replaced by the refusal, so the user never sees an unsupported answer.
+
+def check_answer(answer: str, valid_ids: set[int]) -> tuple[bool, str]:
+    """Contract between the model and the app.
+
+    Returns (ok, cleaned answer). The answer is ok if it is the refusal sentence,
+    or if it cites at least one source and every cited id is one of the chunks
+    retrieved for this request.
     """
     answer = re.sub(r"<think>.*?</think>", "", answer, flags=re.DOTALL).strip()
+    if REFUSAL in answer:
+        return True, REFUSAL
 
-    if not answer or REFUSAL in answer:
-        return REFUSAL
-
-    cited = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
-    if not cited or not cited <= set(range(1, num_sources + 1)):
-        return REFUSAL
-
-    return answer
+    cited = parse_citations(answer)
+    return bool(cited) and cited <= valid_ids, answer
 
 
 def answer_query(user_query: str, top_k: int = MAX_CHUNKS) -> str:
-    """Retrieve -> build prompt -> call model -> check output."""
+    """Retrieve -> build prompt -> call model -> check citations (UNCERTAIN if they don't match)."""
     results = search(user_query, top_k=top_k)
-    num_sources = min(len(results.groups), MAX_CHUNKS)
-    if num_sources == 0:
+    valid_ids = set(range(1, min(len(results.groups), MAX_CHUNKS) + 1))
+    if not valid_ids:
         return REFUSAL
 
     system_prompt = SYSTEM_PROMPT_TEMPLATE.format(candidates=build_system_prompt(results))
-    return check_answer(ask_model(system_prompt, user_query), num_sources)
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_query},
+    ]
+
+    ok, answer = check_answer(ask_model(messages), valid_ids)
+    return answer if ok else UNCERTAIN
 
 
 def run_cli():
