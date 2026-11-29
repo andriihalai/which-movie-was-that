@@ -27,7 +27,7 @@ def embed_query(query: str) -> list[float]:
     return ollama.embed(model=EMB_MODEL, input=[QUERY_PREFIX + query])["embeddings"][0]
 
 
-def search(query: str, top_k: int = 10, k: int = 60, weights: list[float] = [1.0, 2.0]):
+def search(query: str, top_k: int = 10, k: int = 60, weights: list[float] = [1.0, 1.0]):
     qvec = embed_query(query)
     res = client.query_points_groups(
         COLLECTION,
@@ -52,6 +52,33 @@ def search(query: str, top_k: int = 10, k: int = 60, weights: list[float] = [1.0
     return res
 
 
+def search_dense(query: str, top_k: int = 10):
+    qvec = embed_query(query)
+    res = client.query_points_groups(
+        COLLECTION,
+        query=qvec,
+        using="dense",
+        group_by="doc_id",
+        group_size=1,
+        limit=top_k,
+        with_payload=True,
+    )
+    return [g.hits[0] for g in res.groups]
+
+
+def search_bm25(query: str, top_k: int = 10):
+    res = client.query_points_groups(
+        COLLECTION,
+        query=models.Document(text=query, model=BM25_MODEL),
+        using="bm25",
+        group_by="doc_id",
+        group_size=1,
+        limit=top_k,
+        with_payload=True,
+    )
+    return [g.hits[0] for g in res.groups]
+
+
 def build_system_prompt(answer_groups: GroupsResult):
     candidates = []
     for group in answer_groups.groups:
@@ -64,7 +91,22 @@ def build_system_prompt(answer_groups: GroupsResult):
     
     return candidates_formatted
 
+
 if __name__ == "__main__":
-    res = search("a man cannot form new memories and uses photos and tattoos to track down his wife's killer", top_k=5, k=60, weights=[1.0, 2.0])
-    print(build_system_prompt(res))
+    query = "people go to other people's dreams and change their minds or steal secrets"
     
+    res_dense = search_dense(query, top_k=5)
+    print("Dense search results:")
+    for i, hit in enumerate(res_dense, start=1):
+        print(f"{i}. {hit.payload['title']}. Score: {hit.score:.4f}")
+        
+    res_bm25 = search_bm25(query, top_k=5)
+    print("\nBM25 search results:")
+    for i, hit in enumerate(res_bm25, start=1):
+        print(f"{i}. {hit.payload['title']}. Score: {hit.score:.4f}")
+    res = search(query, top_k=5, k=60, weights=[1.0, 1.0])
+    print("\nRRF search results:")
+    for i, group in enumerate(res.groups, start=1):
+        hit = group.hits[0]
+        print(f"{i}. {hit.payload['title']}. Score: {hit.score:.4f}")
+    # print(build_system_prompt(res))
