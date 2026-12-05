@@ -1,11 +1,20 @@
 import os
 import re
+from dataclasses import dataclass, field
 
 import httpx
 import ollama
 from dotenv import load_dotenv
 
-from build_system_prompt import MAX_CHUNKS, REFUSAL, SYSTEM_PROMPT_TEMPLATE, build_system_prompt
+from build_system_prompt import (
+    CHUNKS_PER_MOVIE,
+    MAX_CHUNKS,
+    REFUSAL,
+    SYSTEM_PROMPT_TEMPLATE,
+    Source,
+    format_sources,
+    sources_from_groups,
+)
 from search import search
 
 load_dotenv()
@@ -27,7 +36,10 @@ UNCERTAIN = "I'm not sure about the answer: the model could not back it up with 
 
 def ask_model(messages: list[dict]) -> str:
     """Send the chat to the model through the ollama library and return the answer text."""
-    response = llm.chat(model=OLLAMA_MODEL, messages=messages, think=False, options={"temperature": 0})
+    # num_ctx: several chunks per movie make the prompt longer than ollama's default context.
+    response = llm.chat(
+        model=OLLAMA_MODEL, messages=messages, think=False, options={"temperature": 0, "num_ctx": 8192}
+    )
     return response.message.content or ""
 
 
@@ -51,21 +63,46 @@ def check_answer(answer: str, valid_ids: set[int]) -> tuple[bool, str]:
     return bool(cited) and cited <= valid_ids, answer
 
 
-def answer_query(user_query: str, top_k: int = MAX_CHUNKS) -> str:
-    """Retrieve -> build prompt -> call model -> check citations (UNCERTAIN if they don't match)."""
-    results = search(user_query, top_k=top_k)
-    valid_ids = set(range(1, min(len(results.groups), MAX_CHUNKS) + 1))
-    if not valid_ids:
-        return REFUSAL
+@dataclass
+class RagResult:
+    """Everything one request went through: used by the CLI (answer) and by evaluation (the rest)."""
+    query: str
+    sources: list[Source] = field(default_factory=list)
+    raw_answer: str = ""   # model output before the contract check ("" if the model was not called)
+    contract_ok: bool = True
+    answer: str = ""       # what the user sees: model answer, REFUSAL or UNCERTAIN
 
-    system_prompt = SYSTEM_PROMPT_TEMPLATE.format(candidates=build_system_prompt(results))
+    @property
+    def refused(self) -> bool:
+        return self.answer == REFUSAL
+
+
+def run_rag(user_query: str, top_k: int = MAX_CHUNKS) -> RagResult:
+    """Retrieve -> build prompt -> call model -> check citations (UNCERTAIN if they don't match)."""
+    results = search(user_query, top_k=top_k, group_size=CHUNKS_PER_MOVIE)
+    sources = sources_from_groups(results, MAX_CHUNKS)
+    if not sources:
+        return RagResult(query=user_query, answer=REFUSAL)
+
+    system_prompt = SYSTEM_PROMPT_TEMPLATE.format(candidates=format_sources(sources))
     messages = [
         {"role": "system", "content": system_prompt},
         {"role": "user", "content": user_query},
     ]
 
-    ok, answer = check_answer(ask_model(messages), valid_ids)
-    return answer if ok else UNCERTAIN
+    raw = ask_model(messages)
+    ok, answer = check_answer(raw, set(range(1, len(sources) + 1)))
+    return RagResult(
+        query=user_query,
+        sources=sources,
+        raw_answer=raw,
+        contract_ok=ok,
+        answer=answer if ok else UNCERTAIN,
+    )
+
+
+def answer_query(user_query: str, top_k: int = MAX_CHUNKS) -> str:
+    return run_rag(user_query, top_k).answer
 
 
 def run_cli():

@@ -1,8 +1,14 @@
+from dataclasses import dataclass
+
 from qdrant_client.models import GroupsResult
 
 
-# How many retrieved chunks go into the prompt.
+# How many retrieved movies (numbered sources) go into the prompt.
 MAX_CHUNKS = 5
+
+# How many best chunks of one movie are merged into its source.
+# Lets the model answer questions that need details from several parts of a plot.
+CHUNKS_PER_MOVIE = 2
 
 # Exact sentence the model must use when the context is not enough.
 # check_answer() in cli.py looks for it, so keep the two in sync.
@@ -29,13 +35,44 @@ Context (numbered sources):
 """.format(refusal=REFUSAL)
 
 
-def build_system_prompt(answer_groups: GroupsResult, max_chunks: int = MAX_CHUNKS) -> str:
-    """Format the top retrieved chunks as numbered sources: "[1] Title: plot"."""
-    candidates = []
-    for group in answer_groups.groups[:max_chunks]:
-        payload = group.hits[0].payload or {}
-        candidates.append({"movie_title": payload.get("title", "Unknown"), "plot": payload.get("plot", "")})
+@dataclass
+class Source:
+    """One numbered source in the prompt: a movie and the plot chunks retrieved for it."""
+    doc_id: str
+    title: str
+    chunk_uuids: list[str]
+    plot: str
 
-    return "\n\n".join(
-        f"[{i}] {c['movie_title']}: {c['plot']}" for i, c in enumerate(candidates, start=1)
-    )
+
+def sources_from_groups(answer_groups: GroupsResult, max_chunks: int = MAX_CHUNKS) -> list[Source]:
+    """Turn search groups into sources; source i+1 in the prompt is sources[i].
+
+    Chunks of one movie keep the search order (best first). Duplicate chunk texts
+    (the dataset has some) are merged so the model does not read the same text twice.
+    """
+    sources = []
+    for group in answer_groups.groups[:max_chunks]:
+        texts, uuids = [], []
+        for hit in group.hits:
+            payload = hit.payload or {}
+            uuids.append(str(hit.id))
+            text = payload.get("plot", "")
+            if text and text not in texts:
+                texts.append(text)
+        first = group.hits[0].payload or {}
+        sources.append(Source(
+            doc_id=str(group.id),
+            title=first.get("title", "Unknown"),
+            chunk_uuids=uuids,
+            plot=" ... ".join(texts),
+        ))
+    return sources
+
+
+def build_system_prompt(answer_groups: GroupsResult, max_chunks: int = MAX_CHUNKS) -> str:
+    """Format the top retrieved movies as numbered sources: "[1] Title: plot"."""
+    return format_sources(sources_from_groups(answer_groups, max_chunks))
+
+
+def format_sources(sources: list[Source]) -> str:
+    return "\n\n".join(f"[{i}] {s.title}: {s.plot}" for i, s in enumerate(sources, start=1))

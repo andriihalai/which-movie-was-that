@@ -1,0 +1,2440 @@
+{
+  "metrics": {
+    "recall@1": 0.2222,
+    "recall@5": 0.7778,
+    "recall@5_by_type": {
+      "single": 0.7667,
+      "multi_chunk": 0.8333
+    },
+    "multi_chunk_coverage": 0.6389,
+    "valid_citation_rate": 0.7778,
+    "correct_source_rate": 0.7778,
+    "false_refusal_rate": 0.2222,
+    "uncertain_rate": 0.0,
+    "correct_refusal_rate": 1.0,
+    "counts": {
+      "total": 40,
+      "positive": 36,
+      "negative": 4,
+      "multi_chunk": 6,
+      "errors": 0
+    }
+  },
+  "config": {
+    "mode": "full",
+    "collection": "movies_new",
+    "embedder": "qwen3-embedding:0.6b",
+    "retrieval": "hybrid dense + bm25, RRF, grouped by doc_id",
+    "llm": "glm-5.3-flash:cloud",
+    "top_k": 5,
+    "chunks_per_movie": 2,
+    "refusal": "I could not find this movie in the provided sources.",
+    "gold_set": "tests/gold-set.jsonl",
+    "seconds": 57.6
+  },
+  "per_query": [
+    {
+      "query_id": "q01",
+      "type": "single",
+      "query": "a little kid gets forgotten by his family during the holidays and has to defend the house from two robbers with crazy traps",
+      "expected_title": "Home Alone",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Home_Alone",
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Friday After Next",
+          "doc_id": "https://en.wikipedia.org/wiki/Friday_After_Next",
+          "chunk_uuids": [
+            "de1b96b7-0921-42e7-87b0-e69e17dc1a61",
+            "d5d6e7eb-9db5-4323-9ec9-b15ff896bc30"
+          ]
+        },
+        {
+          "title": "To Grandmother's House We Go",
+          "doc_id": "https://en.wikipedia.org/wiki/To_Grandmother%27s_House_We_Go",
+          "chunk_uuids": [
+            "00f50572-3817-4f6f-83b2-e8ec79fc0387",
+            "2134de7a-6759-4b3f-8b13-c1909832fd4a"
+          ]
+        },
+        {
+          "title": "Terror Tract",
+          "doc_id": "https://en.wikipedia.org/wiki/Terror_Tract",
+          "chunk_uuids": [
+            "9a998217-2438-4b21-8a3c-5bff16971da4",
+            "edf3cc07-893f-43e1-8a1e-c16b47f916bd"
+          ]
+        },
+        {
+          "title": "With Six You Get Eggroll",
+          "doc_id": "https://en.wikipedia.org/wiki/With_Six_You_Get_Eggroll",
+          "chunk_uuids": [
+            "e092d577-efd4-4069-b49b-07b97598146f",
+            "bb3ec3fb-f1a4-412d-a156-cdf72afbb79c"
+          ]
+        },
+        {
+          "title": "Scarecrows",
+          "doc_id": "https://en.wikipedia.org/wiki/Scarecrows_(1988_film)",
+          "chunk_uuids": [
+            "4308f652-1985-43f5-9bb7-fdb4c4956498"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q02",
+      "type": "single",
+      "query": "a guy stuck at his wife's office holiday party when terrorists take over the whole building",
+      "expected_title": "Die Hard",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Die_Hard",
+      "rank": 4,
+      "retrieved": [
+        {
+          "title": "Java Heat",
+          "doc_id": "https://en.wikipedia.org/wiki/Java_Heat",
+          "chunk_uuids": [
+            "cb0e091a-a1fd-4c3b-af1a-73524afa4736",
+            "b8250c0c-6c8d-4185-ab01-31b5245faef5"
+          ]
+        },
+        {
+          "title": "Savior",
+          "doc_id": "https://en.wikipedia.org/wiki/Savior_(film)",
+          "chunk_uuids": [
+            "b9e6beeb-3a7d-450c-9eca-a7ff88c76d5b",
+            "c9ef8672-75e0-48dd-86dd-f945c4134716"
+          ]
+        },
+        {
+          "title": "No Retreat, No Surrender 3: Blood Brothers",
+          "doc_id": "https://en.wikipedia.org/wiki/No_Retreat,_No_Surrender_3:_Blood_Brothers",
+          "chunk_uuids": [
+            "f505ce17-4f94-432a-854c-c0cd9050f0c4",
+            "88c12e0a-8ea5-4c3d-a30f-6c690a537145"
+          ]
+        },
+        {
+          "title": "Die Hard",
+          "doc_id": "https://en.wikipedia.org/wiki/Die_Hard",
+          "chunk_uuids": [
+            "79e9b847-92bb-4b1a-9384-8fefddb334dd",
+            "2e90880f-6657-49ea-adad-3e5745ff5235"
+          ]
+        },
+        {
+          "title": "Reno 911!: Miami",
+          "doc_id": "https://en.wikipedia.org/wiki/Reno_911!:_Miami",
+          "chunk_uuids": [
+            "26ee5c3c-cc1c-4ba6-960e-58c14af5c0bd",
+            "04943b75-03f7-47af-8000-c390173c8373"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Die Hard [4]\nWhy it matches: The plot describes NYPD detective John McClane arriving at the Christmas party of his estranged wife Holly's employer when German terrorist Hans Gruber and his armed team seize the tower and take the guests hostage [4]. McClane, initially unnoticed, slips away and fights the terrorists throughout the building, matching the \"guy stuck at his wife's office holiday party\" description [4].",
+      "answer": "Movie: Die Hard [4]\nWhy it matches: The plot describes NYPD detective John McClane arriving at the Christmas party of his estranged wife Holly's employer when German terrorist Hans Gruber and his armed team seize the tower and take the guests hostage [4]. McClane, initially unnoticed, slips away and fights the terrorists throughout the building, matching the \"guy stuck at his wife's office holiday party\" description [4].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        4,
+        4,
+        4
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q03",
+      "type": "single",
+      "query": "a woman on a doomed ocean liner reunites with an old flame she thought she would never see again",
+      "expected_title": "Titanic",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Titanic_(1996_TV_miniseries)",
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Poseidon",
+          "doc_id": "https://en.wikipedia.org/wiki/Poseidon_(film)",
+          "chunk_uuids": [
+            "fa90c86d-b89f-49b4-a1a8-d43f0462a355",
+            "b54bd6ee-675f-41d4-a45b-28fd69c229dc"
+          ]
+        },
+        {
+          "title": "Hereafter",
+          "doc_id": "https://en.wikipedia.org/wiki/Hereafter_(film)",
+          "chunk_uuids": [
+            "58bc082d-166b-4bba-9ca7-fa120efdbdab",
+            "9edd5d37-048f-46a3-ba2c-7a5acfdb75ec"
+          ]
+        },
+        {
+          "title": "Seven Waves Away",
+          "doc_id": "https://en.wikipedia.org/wiki/Seven_Waves_Away",
+          "chunk_uuids": [
+            "a79d322c-586f-4199-a9fc-af258930a2e1"
+          ]
+        },
+        {
+          "title": "The Sisterhood of the Traveling Pants 2",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Sisterhood_of_the_Traveling_Pants_2",
+          "chunk_uuids": [
+            "5029b54f-3313-4501-b213-e7e8a800e360",
+            "0aee5f0d-f8ae-4fde-884e-ca453efa37b4"
+          ]
+        },
+        {
+          "title": "Pandora and the Flying Dutchman",
+          "doc_id": "https://en.wikipedia.org/wiki/Pandora_and_the_Flying_Dutchman",
+          "chunk_uuids": [
+            "3436c371-371a-4f66-9d7a-e4c8293f7d9a",
+            "457d1606-ffe3-45c2-a693-d27bc4bf2ad2"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q04",
+      "type": "single",
+      "query": "a group of experts visits a brand new park where dinosaurs have been brought back to life, and everything goes very wrong",
+      "expected_title": "Jurassic Park",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+      "rank": 1,
+      "retrieved": [
+        {
+          "title": "Jurassic Park",
+          "doc_id": "https://en.wikipedia.org/wiki/Jurassic_Park_(film)",
+          "chunk_uuids": [
+            "276ff373-e1ea-4a9c-b880-08c907579705",
+            "33ae18ea-eb89-4a2c-81e5-9ade7d19ce2e"
+          ]
+        },
+        {
+          "title": "A Sound of Thunder",
+          "doc_id": "https://en.wikipedia.org/wiki/A_Sound_of_Thunder_(film)",
+          "chunk_uuids": [
+            "ff06d4f5-031e-419d-a329-d1de668b5179",
+            "9ecf51b6-70b8-4609-9dfd-5f9f4386696b"
+          ]
+        },
+        {
+          "title": "Jurassic World",
+          "doc_id": "https://en.wikipedia.org/wiki/Jurassic_World",
+          "chunk_uuids": [
+            "37d09be8-a531-46f6-b5f9-5fbd3ed3f1f4",
+            "1c059e71-ddbe-4472-b85d-5adb4544fc32"
+          ]
+        },
+        {
+          "title": "The Lost World: Jurassic Park",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Lost_World:_Jurassic_Park",
+          "chunk_uuids": [
+            "374719c8-0a8d-4b8c-bcdb-75a27b3d397d",
+            "3488553f-e81e-406c-95ad-d868cae46fa0"
+          ]
+        },
+        {
+          "title": "Carnosaur 2",
+          "doc_id": "https://en.wikipedia.org/wiki/Carnosaur_2",
+          "chunk_uuids": [
+            "397ab756-48aa-4d53-ba7a-117bfc67cae4",
+            "9e70a3a1-4812-4240-a203-673978d47371"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Jurassic Park [1]\nWhy it matches: Experts like paleontologist Dr. Alan Grant and mathematician Ian Malcolm are invited to visit Hammond's new dinosaur theme park on Isla Nublar to certify it's safe [1]. Everything goes wrong when programmer Nedry sabotages security to steal embryos, the power fails, and the escaped T. rex and raptors attack the visitors [1].",
+      "answer": "Movie: Jurassic Park [1]\nWhy it matches: Experts like paleontologist Dr. Alan Grant and mathematician Ian Malcolm are invited to visit Hammond's new dinosaur theme park on Isla Nublar to certify it's safe [1]. Everything goes wrong when programmer Nedry sabotages security to steal embryos, the power fails, and the escaped T. rex and raptors attack the visitors [1].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        1,
+        1,
+        1
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q05",
+      "type": "single",
+      "query": "two gangsters in black suits go to an apartment to pick up a mysterious briefcase for their boss, and one of them quotes the Bible before killing people",
+      "expected_title": "Pulp Fiction",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+      "rank": 5,
+      "retrieved": [
+        {
+          "title": "The Outfit",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Outfit_(1973_film)",
+          "chunk_uuids": [
+            "00bbdade-79f0-4904-8c98-850b56922536",
+            "e541e00c-158e-4baf-8d3d-0185a14bbce7"
+          ]
+        },
+        {
+          "title": "Cradle 2 the Grave",
+          "doc_id": "https://en.wikipedia.org/wiki/Cradle_2_the_Grave",
+          "chunk_uuids": [
+            "f8b69a2b-f19a-457b-8f2e-dd9a289435a0",
+            "a311a718-8e8d-415d-9fb3-0841a2ed548b"
+          ]
+        },
+        {
+          "title": "Knockin' On Heaven's Door",
+          "doc_id": "https://en.wikipedia.org/wiki/Knockin%27_On_Heaven%27s_Door_(Film)",
+          "chunk_uuids": [
+            "02406beb-ab82-4b8e-af8b-6659ca6514ef",
+            "3aa43a7a-76c4-4d88-ae15-9ca6311bb17d"
+          ]
+        },
+        {
+          "title": "Bangkok Dangerous",
+          "doc_id": "https://en.wikipedia.org/wiki/Bangkok_Dangerous_(2008_film)",
+          "chunk_uuids": [
+            "d6c50d5b-88b4-4091-bc76-3485cfe1733e",
+            "2029898e-d7db-4395-a327-70d035b97a90"
+          ]
+        },
+        {
+          "title": "Pulp Fiction",
+          "doc_id": "https://en.wikipedia.org/wiki/Pulp_Fiction",
+          "chunk_uuids": [
+            "3939bc6c-40e0-4fef-a132-99f7a3764b73",
+            "cda497c8-d677-4bff-835a-60fa0aeb630e"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Pulp Fiction [5]\nWhy it matches: Hitmen Jules Winnfield and Vincent Vega go to an apartment to retrieve a briefcase for their boss, gangster Marsellus Wallace [5]. After the shooting, Jules declaims a biblical passage before killing Brett [5].",
+      "answer": "Movie: Pulp Fiction [5]\nWhy it matches: Hitmen Jules Winnfield and Vincent Vega go to an apartment to retrieve a briefcase for their boss, gangster Marsellus Wallace [5]. After the shooting, Jules declaims a biblical passage before killing Brett [5].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        5,
+        5,
+        5
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q06",
+      "type": "single",
+      "query": "a simple guy sits on a bench telling his whole life story to strangers, he lived through a bunch of major historical events and even ran across the country",
+      "expected_title": "Forrest Gump",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Forrest_Gump",
+      "rank": 1,
+      "retrieved": [
+        {
+          "title": "Forrest Gump",
+          "doc_id": "https://en.wikipedia.org/wiki/Forrest_Gump",
+          "chunk_uuids": [
+            "e640e5c3-6a54-4dd3-af32-8cd3c72bb9e2",
+            "8d3d0829-0e1e-4dcd-888a-c42a5f2893e5"
+          ]
+        },
+        {
+          "title": "Croods, TheThe Croods",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Croods",
+          "chunk_uuids": [
+            "24d8df1a-9694-41c1-bba1-35ae2d7c2b0e",
+            "2f77d503-8977-4e52-bd8b-c3afe8d7211a"
+          ]
+        },
+        {
+          "title": "The Ugly American",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Ugly_American",
+          "chunk_uuids": [
+            "0c7e25c1-6dfe-460e-b862-f6c54566bd23",
+            "d1866fab-b97a-4331-a50f-bacc5e2d5afd"
+          ]
+        },
+        {
+          "title": "Bridge to Terabithia",
+          "doc_id": "https://en.wikipedia.org/wiki/Bridge_to_Terabithia_(1985_film)",
+          "chunk_uuids": [
+            "ed72c12a-66e6-47c9-b19c-6c19c2a4f802",
+            "ab5d7932-d1e2-4954-b2e7-a3b9c1dd23c2"
+          ]
+        },
+        {
+          "title": "Tuck Everlasting",
+          "doc_id": "https://en.wikipedia.org/wiki/Tuck_Everlasting_(1981_film)",
+          "chunk_uuids": [
+            "3c5d7f82-50cc-4da2-b693-47c073c4cbf0",
+            "b899ba52-340a-4e29-9f25-db48ac3bd8df"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Forrest Gump [1]\nWhy it matches: The plot fragment describes Forrest Gump recounting his life story to strangers while sitting on a bench at a bus stop [1]. It also details his witnessing major historical events (Vietnam, ping pong diplomacy, Watergate) and his famous multi-year cross-country run that made him famous [1].",
+      "answer": "Movie: Forrest Gump [1]\nWhy it matches: The plot fragment describes Forrest Gump recounting his life story to strangers while sitting on a bench at a bus stop [1]. It also details his witnessing major historical events (Vietnam, ping pong diplomacy, Watergate) and his famous multi-year cross-country run that made him famous [1].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        1,
+        1,
+        1
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q07",
+      "type": "single",
+      "query": "a young lion has to run away from home after his uncle kills the king",
+      "expected_title": "The Lion King",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/The_Lion_King",
+      "rank": 3,
+      "retrieved": [
+        {
+          "title": "The Lion King II: Simba's Pride",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Lion_King_II:_Simba%27s_Pride",
+          "chunk_uuids": [
+            "c84f941e-8181-4ac5-8bea-f9d892ccd9cf",
+            "2537dbae-4673-4535-9a54-0a6a413e006b"
+          ]
+        },
+        {
+          "title": "Napoleon and Samantha",
+          "doc_id": "https://en.wikipedia.org/wiki/Napoleon_and_Samantha",
+          "chunk_uuids": [
+            "851d610e-cbf7-46e0-9cf1-e0150ab6bfa9",
+            "cb2d2ee2-e3ab-4a0a-83ec-6eca3bcfe04f"
+          ]
+        },
+        {
+          "title": "The Lion King",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Lion_King",
+          "chunk_uuids": [
+            "4999f83c-3008-4c44-8b4a-6b15a919aa58",
+            "29b1c947-f934-4156-90cd-9379a50c3581"
+          ]
+        },
+        {
+          "title": "Madagascar: Escape 2 Africa",
+          "doc_id": "https://en.wikipedia.org/wiki/Madagascar:_Escape_2_Africa",
+          "chunk_uuids": [
+            "d396c01d-9170-4945-a373-4d3a24a645ce",
+            "0070720f-f0a8-456f-997b-7b915e4e2de3"
+          ]
+        },
+        {
+          "title": "African Cats",
+          "doc_id": "https://en.wikipedia.org/wiki/African_Cats",
+          "chunk_uuids": [
+            "b71f816e-506d-45f5-bd4c-c3729970ed77",
+            "51fb6f76-d7bd-49e4-bc84-319b62ded2e5"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: The Lion King [3]\nWhy it matches: The source describes Scar, the king's younger brother, murdering Mufasa and blaming Simba, who then flees the kingdom [3]. Simba grows up in exile before eventually returning to confront Scar and take his rightful place as king [3].",
+      "answer": "Movie: The Lion King [3]\nWhy it matches: The source describes Scar, the king's younger brother, murdering Mufasa and blaming Simba, who then flees the kingdom [3]. Simba grows up in exile before eventually returning to confront Scar and take his rightful place as king [3].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        3,
+        3,
+        3
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q08",
+      "type": "single",
+      "query": "toys come alive when nobody is around, with a cowboy and a space ranger as the main characters",
+      "expected_title": "Toy Story",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Toy_Story",
+      "rank": 1,
+      "retrieved": [
+        {
+          "title": "Toy Story",
+          "doc_id": "https://en.wikipedia.org/wiki/Toy_Story",
+          "chunk_uuids": [
+            "9749e5d5-dbab-4fe5-9db6-e0407e7ecb58",
+            "2d747ae0-c57f-44a1-9a9d-ee2c761cf8b7"
+          ]
+        },
+        {
+          "title": "Dolls",
+          "doc_id": "https://en.wikipedia.org/wiki/Dolls_(1987_film)",
+          "chunk_uuids": [
+            "d9c4a999-633d-4e04-8c68-37794c1c948b",
+            "24991053-327e-4e8a-ab1b-aadae3ee3ddc"
+          ]
+        },
+        {
+          "title": "Toy Story 3",
+          "doc_id": "https://en.wikipedia.org/wiki/Toy_Story_3",
+          "chunk_uuids": [
+            "04ac02ad-753f-41c1-808f-cdfbb7d9c963",
+            "eccc9241-041f-4317-bbf8-df618273a5b2"
+          ]
+        },
+        {
+          "title": "Toy Story 2",
+          "doc_id": "https://en.wikipedia.org/wiki/Toy_Story_2",
+          "chunk_uuids": [
+            "6d7ada68-687f-43bf-8161-e860702b4c60",
+            "fe2eebcb-e2e4-44d7-b4d1-6e0ce817f524"
+          ]
+        },
+        {
+          "title": "The Mouse and His Child",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Mouse_and_His_Child_(film)",
+          "chunk_uuids": [
+            "8850262d-28cf-4b9a-9e94-d7eb10738c90"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Toy Story [1]\nWhy it matches: The user's description matches the plot of Toy Story, where toys are living things who pretend to be lifeless when humans are present [1], and the main characters are the cowboy doll Sheriff Woody and the space ranger action figure Buzz Lightyear [1].",
+      "answer": "Movie: Toy Story [1]\nWhy it matches: The user's description matches the plot of Toy Story, where toys are living things who pretend to be lifeless when humans are present [1], and the main characters are the cowboy doll Sheriff Woody and the space ranger action figure Buzz Lightyear [1].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        1,
+        1,
+        1
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q09",
+      "type": "single",
+      "query": "a scared dad fish crosses the ocean to find his missing son who got taken by divers",
+      "expected_title": "Finding Nemo",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Finding_Nemo",
+      "rank": 4,
+      "retrieved": [
+        {
+          "title": "Piranha II: The Spawning",
+          "doc_id": "https://en.wikipedia.org/wiki/Piranha_II:_The_Spawning",
+          "chunk_uuids": [
+            "cf9fd404-c602-447c-a059-85d5f99066de",
+            "8ac7d404-1fef-48b1-989b-80f2a0e7c885"
+          ]
+        },
+        {
+          "title": "Piranha 3-D",
+          "doc_id": "https://en.wikipedia.org/wiki/Piranha_3-D",
+          "chunk_uuids": [
+            "486bf86b-96b8-4243-9e21-0cd6258b4c2f",
+            "cbc7819c-f9a8-4f98-879f-d37cb657a64f"
+          ]
+        },
+        {
+          "title": "Flipper",
+          "doc_id": "https://en.wikipedia.org/wiki/Flipper_(1963_film)",
+          "chunk_uuids": [
+            "97505aeb-2c72-49ee-9d42-fe9029a94ccb"
+          ]
+        },
+        {
+          "title": "Finding Nemo",
+          "doc_id": "https://en.wikipedia.org/wiki/Finding_Nemo",
+          "chunk_uuids": [
+            "680de755-3039-4b9e-b3c5-62304b4e49c8",
+            "52fb7ff6-8c1c-47dd-8bd0-be8625df9892"
+          ]
+        },
+        {
+          "title": "The Monster That Challenged the World",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Monster_That_Challenged_the_World",
+          "chunk_uuids": [
+            "15c943ec-c4f5-4cb4-adce-64d1039db4c6"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Finding Nemo [4]\nWhy it matches: Marlin the clownfish's son Nemo is captured by a scuba diver and taken from the reef [4], and the dad journeys with Dory — meeting sharks, reading the diver's mask address \"42 Wallaby Way, Sydney,\" and searching for his missing son [4].",
+      "answer": "Movie: Finding Nemo [4]\nWhy it matches: Marlin the clownfish's son Nemo is captured by a scuba diver and taken from the reef [4], and the dad journeys with Dory — meeting sharks, reading the diver's mask address \"42 Wallaby Way, Sydney,\" and searching for his missing son [4].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        4,
+        4,
+        4
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q10",
+      "type": "single",
+      "query": "a grumpy green ogre goes on a quest to rescue a princess from a dragon, with a talking donkey tagging along",
+      "expected_title": "Shrek",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Shrek",
+      "rank": 1,
+      "retrieved": [
+        {
+          "title": "Shrek",
+          "doc_id": "https://en.wikipedia.org/wiki/Shrek",
+          "chunk_uuids": [
+            "0699b972-7e12-45e5-9625-951db37a418b",
+            "6d902697-be07-4036-bca1-127da7f0d9fb"
+          ]
+        },
+        {
+          "title": "Return to Oz",
+          "doc_id": "https://en.wikipedia.org/wiki/Return_to_Oz",
+          "chunk_uuids": [
+            "698b2f48-1f5d-466b-a41c-4a68d3eba613",
+            "65303711-1e34-42f4-acfd-3ff426f8ed1d"
+          ]
+        },
+        {
+          "title": "Shrek Forever After",
+          "doc_id": "https://en.wikipedia.org/wiki/Shrek_Forever_After",
+          "chunk_uuids": [
+            "b4fd0016-c2d7-4783-8438-218086c82d17",
+            "bf1742e6-6642-4e8c-9543-5d44b70df2c5"
+          ]
+        },
+        {
+          "title": "Shrek the Third",
+          "doc_id": "https://en.wikipedia.org/wiki/Shrek_the_Third",
+          "chunk_uuids": [
+            "87d9470b-eda2-4ef0-833e-d723c7a0c8dc",
+            "2a93e0df-0015-4633-b515-9eb791ef5d00"
+          ]
+        },
+        {
+          "title": "The Flight of Dragons",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Flight_of_Dragons",
+          "chunk_uuids": [
+            "dda89210-0058-4b54-8325-c1aec00203fa",
+            "2b23149d-4314-4efe-bb2f-85904940a2a7"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Shrek [1]\nWhy it matches: The plot fragment describes Shrek, a green ogre, who travels with a talking Donkey to rescue Princess Fiona from a castle tower guarded by a dragon [1].",
+      "answer": "Movie: Shrek [1]\nWhy it matches: The plot fragment describes Shrek, a green ogre, who travels with a talking Donkey to rescue Princess Fiona from a castle tower guarded by a dragon [1].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        1,
+        1
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q11",
+      "type": "single",
+      "query": "a kid from the 80s accidentally travels back to the 1950s in a car and has to make sure his parents fall in love so he can be born",
+      "expected_title": "Back to the Future",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Back_to_the_Future",
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Back to the Future Part III",
+          "doc_id": "https://en.wikipedia.org/wiki/Back_to_the_Future_Part_III",
+          "chunk_uuids": [
+            "e7b96622-c64c-4d6b-a281-92792afad6ff",
+            "4cd9fb2a-d2bd-4eac-9664-741954b768e9"
+          ]
+        },
+        {
+          "title": "Inventing the Abbotts",
+          "doc_id": "https://en.wikipedia.org/wiki/Inventing_the_Abbotts",
+          "chunk_uuids": [
+            "7befb3b4-afb1-4dac-9576-cc08fbc83489",
+            "73cb22c3-acc2-4091-8f59-ef08510ab172"
+          ]
+        },
+        {
+          "title": "Project Almanac",
+          "doc_id": "https://en.wikipedia.org/wiki/Project_Almanac",
+          "chunk_uuids": [
+            "e3ef4d6e-2e80-4d07-bc7b-de2b42cea9c4",
+            "375d5939-c023-4790-90d4-a48ff3098758"
+          ]
+        },
+        {
+          "title": "The Time Traveler's Wife",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Time_Traveler%27s_Wife_(film)",
+          "chunk_uuids": [
+            "6a81d5e3-3c3e-4bd0-aa33-b28b382f52a9",
+            "8297f2be-428c-4852-a73a-ea584d79b8c5"
+          ]
+        },
+        {
+          "title": "11:14",
+          "doc_id": "https://en.wikipedia.org/wiki/11:14",
+          "chunk_uuids": [
+            "411e6fcd-7272-4a4c-8b63-1ff636069eed"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q12",
+      "type": "single",
+      "query": "professional thieves steal secrets by entering other people's dreams",
+      "expected_title": "Inception",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Inception",
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Herbie Goes to Monte Carlo",
+          "doc_id": "https://en.wikipedia.org/wiki/Herbie_Goes_to_Monte_Carlo",
+          "chunk_uuids": [
+            "e6c1b8fa-f502-4b33-b456-e49a687a8111",
+            "2a28c661-7b74-42b4-b66d-e49ec383c894"
+          ]
+        },
+        {
+          "title": "Kaboom",
+          "doc_id": "https://en.wikipedia.org/wiki/Kaboom_(film)",
+          "chunk_uuids": [
+            "818224eb-450c-446b-8200-cffab17625e9",
+            "a357ec16-644e-4615-8641-b1dc8cacf9a9"
+          ]
+        },
+        {
+          "title": "Jack of Diamonds",
+          "doc_id": "https://en.wikipedia.org/wiki/Jack_of_Diamonds_(1967_film)",
+          "chunk_uuids": [
+            "2359c5f4-37ed-48c7-a419-1c1e75ff3ac6"
+          ]
+        },
+        {
+          "title": "On the 2nd Day of Christmas",
+          "doc_id": "https://en.wikipedia.org/wiki/On_the_2nd_Day_of_Christmas",
+          "chunk_uuids": [
+            "efc18c90-bee7-4361-9959-e16b0e471317",
+            "a470cb79-b9af-460a-97c4-4e9272df78ef"
+          ]
+        },
+        {
+          "title": "The Split",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Split_(film)",
+          "chunk_uuids": [
+            "3d0bbcf4-74a0-40a7-b96c-793696512ab1",
+            "d7ed171e-76a8-4b0f-9786-7702e39e4b9b"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q13",
+      "type": "single",
+      "query": "a man cannot form new memories and uses photos and tattoos to track down his wife's killer",
+      "expected_title": "Memento",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Memento_(film)",
+      "rank": 2,
+      "retrieved": [
+        {
+          "title": "The Return",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Return_(2006_film)",
+          "chunk_uuids": [
+            "604b9a53-8c9e-4efb-9a51-e6c15db42b5b",
+            "5956454e-557b-4744-9758-e47479e89c93"
+          ]
+        },
+        {
+          "title": "Memento",
+          "doc_id": "https://en.wikipedia.org/wiki/Memento_(film)",
+          "chunk_uuids": [
+            "1cc01ac0-e9c0-40bf-812b-31f4f1878e48",
+            "7bc6f428-728c-4379-913d-3362cc2ae5e3"
+          ]
+        },
+        {
+          "title": "Anamorph",
+          "doc_id": "https://en.wikipedia.org/wiki/Anamorph_(film)",
+          "chunk_uuids": [
+            "ac609d72-4a50-4746-9563-8ea5c05a724d",
+            "56779b34-5f28-404a-b079-60b1351ff7ed"
+          ]
+        },
+        {
+          "title": "Eyes of Laura Mars",
+          "doc_id": "https://en.wikipedia.org/wiki/Eyes_of_Laura_Mars",
+          "chunk_uuids": [
+            "773f8ca8-a6be-4ded-bacc-b509f71cb9fd"
+          ]
+        },
+        {
+          "title": "The Poughkeepsie Tapes",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Poughkeepsie_Tapes",
+          "chunk_uuids": [
+            "cc5001f2-bd4e-4ec2-a58f-c3e5af1ecae5",
+            "f9772f77-946a-4754-99d6-d0e48db79de4"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Memento [2]\nWhy it matches: The description fits Leonard Shelby, who has anterograde amnesia — the inability to form new memories after an attack in which his wife was raped and strangled [2]. He conducts his own investigation into the killer using a system of notes, Polaroid photos, and tattoos [2].",
+      "answer": "Movie: Memento [2]\nWhy it matches: The description fits Leonard Shelby, who has anterograde amnesia — the inability to form new memories after an attack in which his wife was raped and strangled [2]. He conducts his own investigation into the killer using a system of notes, Polaroid photos, and tattoos [2].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        2,
+        2,
+        2
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q14",
+      "type": "single",
+      "query": "a little boy is haunted by ghosts and starts seeing a therapist who tries to help him",
+      "expected_title": "The Sixth Sense",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/The_Sixth_Sense",
+      "rank": 2,
+      "retrieved": [
+        {
+          "title": "The Messengers",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Messengers_(film)",
+          "chunk_uuids": [
+            "94e5327c-1510-4471-857e-d83a1ddd3dd5",
+            "04e06178-a4a8-43d2-ad2d-dd8e6dfd80d0"
+          ]
+        },
+        {
+          "title": "The Sixth Sense",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Sixth_Sense",
+          "chunk_uuids": [
+            "9104b9bb-3e76-4a82-a099-40b920d48dae",
+            "2aabfd7e-c6f7-49d3-9ac1-ac58aff0211b"
+          ]
+        },
+        {
+          "title": "Casper",
+          "doc_id": "https://en.wikipedia.org/wiki/Casper_(film)",
+          "chunk_uuids": [
+            "62b37a22-1cef-4ade-a7db-9f8d65725d29",
+            "04bb3099-92d5-45f9-8171-7d881243bf7b"
+          ]
+        },
+        {
+          "title": "Gothika",
+          "doc_id": "https://en.wikipedia.org/wiki/Gothika",
+          "chunk_uuids": [
+            "4ddbe10a-100f-40d0-ae8b-dd5fedcdc221",
+            "0a992e5d-53f4-4ca3-aad1-0f7ef133dc27"
+          ]
+        },
+        {
+          "title": "13 Ghosts",
+          "doc_id": "https://en.wikipedia.org/wiki/13_Ghosts",
+          "chunk_uuids": [
+            "3de84497-b3e1-4149-8258-d5bb095eb761"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: The Sixth Sense [2]\nWhy it matches: The plot describes nine-year-old Cole Sear, a boy who sees ghosts (\"I see dead people\"), and child psychologist Malcolm Crowe who becomes dedicated to helping him [2]. Cole even learns to use his gift to aid ghosts with unfinished business [2].",
+      "answer": "Movie: The Sixth Sense [2]\nWhy it matches: The plot describes nine-year-old Cole Sear, a boy who sees ghosts (\"I see dead people\"), and child psychologist Malcolm Crowe who becomes dedicated to helping him [2]. Cole even learns to use his gift to aid ghosts with unfinished business [2].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        2,
+        2,
+        2
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q15",
+      "type": "single",
+      "query": "a man lives in a perfect little town but slowly realizes everyone around him is an actor and his whole life is being filmed for TV",
+      "expected_title": "The Truman Show",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/The_Truman_Show",
+      "rank": 2,
+      "retrieved": [
+        {
+          "title": "Real Life",
+          "doc_id": "https://en.wikipedia.org/wiki/Real_Life_(1979_film)",
+          "chunk_uuids": [
+            "8ad92422-0bae-468c-becb-789998c20745",
+            "f7c7267d-6f9e-4045-bddf-5097123ea503"
+          ]
+        },
+        {
+          "title": "The Truman Show",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Truman_Show",
+          "chunk_uuids": [
+            "0556d2b2-a9cc-48b7-8a84-3f92644783ad",
+            "afe9aa41-3a50-4c18-86f7-8a5800d16c69"
+          ]
+        },
+        {
+          "title": "A Modern Twain Story: The Prince and the Pauper",
+          "doc_id": "https://en.wikipedia.org/wiki/A_Modern_Twain_Story:_The_Prince_and_the_Pauper",
+          "chunk_uuids": [
+            "a79325fa-1e0f-4343-9be6-104bea157bca",
+            "1dfa0e19-820c-45f1-b6c0-85d6b3422823"
+          ]
+        },
+        {
+          "title": "Showboy",
+          "doc_id": "https://en.wikipedia.org/wiki/Showboy",
+          "chunk_uuids": [
+            "7719eaaa-68fb-4bf7-9f00-a2fdb037e111"
+          ]
+        },
+        {
+          "title": "Four Girls in Town",
+          "doc_id": "https://en.wikipedia.org/wiki/Four_Girls_in_Town",
+          "chunk_uuids": [
+            "822b21fc-6f8a-4f95-9e20-bfa77951e6a9"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: The Truman Show [2]\nWhy it matches: Truman Burbank lives in the artificial town of Seahaven Island, where all residents are actors and thousands of cameras broadcast his life around the clock [2]. He gradually notices unusual events and becomes suspicious that \"his reality is fake\" [2], exactly matching your description.",
+      "answer": "Movie: The Truman Show [2]\nWhy it matches: Truman Burbank lives in the artificial town of Seahaven Island, where all residents are actors and thousands of cameras broadcast his life around the clock [2]. He gradually notices unusual events and becomes suspicious that \"his reality is fake\" [2], exactly matching your description.",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        2,
+        2,
+        2
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q16",
+      "type": "single",
+      "query": "a young female FBI agent interviews a brilliant imprisoned serial killer to get help catching another killer who is still out there",
+      "expected_title": "The Silence of the Lambs",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_(film)",
+      "rank": 1,
+      "retrieved": [
+        {
+          "title": "The Silence of the Lambs",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Silence_of_the_Lambs_(film)",
+          "chunk_uuids": [
+            "6d2e8529-6091-4f2c-92b7-b9af07d3854f",
+            "4ec08557-990d-4da5-8d08-61c8e068e487"
+          ]
+        },
+        {
+          "title": "The X-Files: I Want to Believe",
+          "doc_id": "https://en.wikipedia.org/wiki/The_X-Files:_I_Want_to_Believe",
+          "chunk_uuids": [
+            "7e195332-9f2b-45e0-81f8-2a60e63de3b6",
+            "aa4fa28e-57d5-47f6-9a04-0b553049fd7f"
+          ]
+        },
+        {
+          "title": "Miss Congeniality 2: Armed and Fabulous",
+          "doc_id": "https://en.wikipedia.org/wiki/Miss_Congeniality_2:_Armed_and_Fabulous",
+          "chunk_uuids": [
+            "6bb6b2bf-ac25-469c-b62a-9b84b114c06a"
+          ]
+        },
+        {
+          "title": "Blood Work",
+          "doc_id": "https://en.wikipedia.org/wiki/Blood_Work_(film)",
+          "chunk_uuids": [
+            "5727a3ae-cb8b-4f4d-8b8c-14d1807500cf"
+          ]
+        },
+        {
+          "title": "Experiment in Terror",
+          "doc_id": "https://en.wikipedia.org/wiki/Experiment_in_Terror",
+          "chunk_uuids": [
+            "46f3d3ed-c6b9-424a-a73f-bf92d2934be0"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: The Silence of the Lambs [1]\nWhy it matches: The plot features FBI trainee Starling visiting the imprisoned serial killer Hannibal Lecter, who is held in a cage-like cell, and exchanging information with him via \"quid pro quo\" to identify Buffalo Bill, the killer still at large [1]. Details like the case files, the ongoing interviews, and the hunt for the active killer match your description directly [1].",
+      "answer": "Movie: The Silence of the Lambs [1]\nWhy it matches: The plot features FBI trainee Starling visiting the imprisoned serial killer Hannibal Lecter, who is held in a cage-like cell, and exchanging information with him via \"quid pro quo\" to identify Buffalo Bill, the killer still at large [1]. Details like the case files, the ongoing interviews, and the hunt for the active killer match your description directly [1].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        1,
+        1,
+        1
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q17",
+      "type": "single",
+      "query": "a grumpy weatherman gets stuck reliving the same day over and over after covering some small-town winter festival",
+      "expected_title": "Groundhog Day",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Groundhog_Day_(film)",
+      "rank": 1,
+      "retrieved": [
+        {
+          "title": "Groundhog Day",
+          "doc_id": "https://en.wikipedia.org/wiki/Groundhog_Day_(film)",
+          "chunk_uuids": [
+            "07406d49-2089-43f7-b645-7bca326673c5",
+            "7e051d09-a34a-4a54-97e4-a390ca601a97"
+          ]
+        },
+        {
+          "title": "Lucky Numbers",
+          "doc_id": "https://en.wikipedia.org/wiki/Lucky_Numbers",
+          "chunk_uuids": [
+            "5f854287-9e19-4497-a54d-d7de53ee1f89",
+            "09672cdd-4e7a-4ede-aaf8-15dc12735218"
+          ]
+        },
+        {
+          "title": "Christmas Every Day",
+          "doc_id": "https://en.wikipedia.org/wiki/Christmas_Every_Day",
+          "chunk_uuids": [
+            "ce541997-f80f-48b2-b5f3-a25a259e8295"
+          ]
+        },
+        {
+          "title": "First Snow",
+          "doc_id": "https://en.wikipedia.org/wiki/First_Snow_(2006_film)",
+          "chunk_uuids": [
+            "46f9f77a-3756-4fee-9f6e-0fe248587727"
+          ]
+        },
+        {
+          "title": "Christmas Comes to Willow Creek",
+          "doc_id": "https://en.wikipedia.org/wiki/Christmas_Comes_to_Willow_Creek",
+          "chunk_uuids": [
+            "dbac156a-60c8-4c67-a7a0-ae2401527b99"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Groundhog Day [1]\nWhy it matches: The plot describes weatherman Phil Connors covering the Groundhog Day festivities in the small town of Punxsutawney, then waking up to find the day repeating in a time loop only he is aware of [1]. His contempt for the assignment and small-town \"hicks\" matches the grumpy weatherman description [1].",
+      "answer": "Movie: Groundhog Day [1]\nWhy it matches: The plot describes weatherman Phil Connors covering the Groundhog Day festivities in the small town of Punxsutawney, then waking up to find the day repeating in a time loop only he is aware of [1]. His contempt for the assignment and small-town \"hicks\" matches the grumpy weatherman description [1].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        1,
+        1,
+        1
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q18",
+      "type": "single",
+      "query": "a boy hides a small wrinkly alien in his bedroom and tries to help it get back home before government agents find it",
+      "expected_title": "E.T. the Extra-Terrestrial",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+      "rank": 1,
+      "retrieved": [
+        {
+          "title": "E.T. the Extra-Terrestrial",
+          "doc_id": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+          "chunk_uuids": [
+            "a52314a7-3383-490e-87be-9a1a43d15555",
+            "13caf139-6ed5-4b5b-8b08-ca9ca26dd19a"
+          ]
+        },
+        {
+          "title": "Mac and Me",
+          "doc_id": "https://en.wikipedia.org/wiki/Mac_and_Me",
+          "chunk_uuids": [
+            "f6ea9c89-dbb1-4857-af81-dd27074d1824",
+            "5c118ab8-bdc8-4ec1-8edd-93cbcd932ec9"
+          ]
+        },
+        {
+          "title": "Amanda and the Alien",
+          "doc_id": "https://en.wikipedia.org/wiki/Amanda_and_the_Alien",
+          "chunk_uuids": [
+            "fde83b51-d810-47aa-9687-610f49a38dd2"
+          ]
+        },
+        {
+          "title": "Race to Witch Mountain",
+          "doc_id": "https://en.wikipedia.org/wiki/Race_to_Witch_Mountain",
+          "chunk_uuids": [
+            "b6e0cdc2-d5f7-4537-b64d-962649153c45",
+            "419cabe5-675b-42e7-97fc-f10109f06d06"
+          ]
+        },
+        {
+          "title": "Invisible Invaders",
+          "doc_id": "https://en.wikipedia.org/wiki/Invisible_Invaders",
+          "chunk_uuids": [
+            "98c63f8b-125b-44df-bd1a-5f294b1fb840",
+            "f2b2140b-56a1-4c7f-945b-566976c41012"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: E.T. the Extra-Terrestrial [1]\nWhy it matches: A young boy (Elliott) discovers a stranded alien, hides it at home with help from his siblings [1], and helps build a device to \"phone home\" while government agents eventually invade the house searching for it [1].",
+      "answer": "Movie: E.T. the Extra-Terrestrial [1]\nWhy it matches: A young boy (Elliott) discovers a stranded alien, hides it at home with help from his siblings [1], and helps build a device to \"phone home\" while government agents eventually invade the house searching for it [1].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        1,
+        1,
+        1
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q19",
+      "type": "single",
+      "query": "an underdog boxer from a rough neighborhood unexpectedly gets a shot at fighting the world heavyweight champion",
+      "expected_title": "Rocky",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Rocky",
+      "rank": 2,
+      "retrieved": [
+        {
+          "title": "The Hammer",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Hammer_(2007_film)",
+          "chunk_uuids": [
+            "ab42ef84-dd82-46fd-aaa3-b944af004cc7",
+            "7308ee21-2330-4d33-9619-e92f05c9b09a"
+          ]
+        },
+        {
+          "title": "Rocky",
+          "doc_id": "https://en.wikipedia.org/wiki/Rocky",
+          "chunk_uuids": [
+            "9dab6c9a-e48e-4014-95c5-c14abc1805bb",
+            "7110e8e1-5f31-4e3c-9345-0b30a36d9639"
+          ]
+        },
+        {
+          "title": "Undisputed",
+          "doc_id": "https://en.wikipedia.org/wiki/Undisputed_(film)",
+          "chunk_uuids": [
+            "58f34bd3-3d3e-47eb-93a5-69bcd0248464",
+            "4d1765be-9ec0-4c69-a4d6-7112b88cf312"
+          ]
+        },
+        {
+          "title": "The Great White Hype",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Great_White_Hype",
+          "chunk_uuids": [
+            "47f1807a-d6b6-4ec3-ac7c-2be51d9b41f1",
+            "4f87a891-0d3c-4d02-b552-6d8bc8d02b2f"
+          ]
+        },
+        {
+          "title": "Somebody Up There Likes Me",
+          "doc_id": "https://en.wikipedia.org/wiki/Somebody_Up_There_Likes_Me_(1956_film)",
+          "chunk_uuids": [
+            "9a337e77-17ff-4d49-911a-53e7a8c48422"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Rocky [2]\nWhy it matches: The plot features Rocky Balboa, an underdog boxer from a Philadelphia neighborhood, who unexpectedly gets a title shot against heavyweight champion Apollo Creed after the scheduled opponent is injured [2]. This matches your description of an underdog from a rough area getting a surprise chance at the champ.",
+      "answer": "Movie: Rocky [2]\nWhy it matches: The plot features Rocky Balboa, an underdog boxer from a Philadelphia neighborhood, who unexpectedly gets a title shot against heavyweight champion Apollo Creed after the scheduled opponent is injured [2]. This matches your description of an underdog from a rough area getting a surprise chance at the champ.",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        2,
+        2
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q20",
+      "type": "single",
+      "query": "a little robot left alone on an abandoned garbage-covered Earth falls in love with a shiny new robot",
+      "expected_title": "WALL-E",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/WALL-E",
+      "rank": 3,
+      "retrieved": [
+        {
+          "title": "Runaway",
+          "doc_id": "https://en.wikipedia.org/wiki/Runaway_(1984_film)",
+          "chunk_uuids": [
+            "f7e734c6-a64c-438c-a42b-9ec9158e58e0",
+            "8a9527df-432e-4b3c-a814-4fa474354655"
+          ]
+        },
+        {
+          "title": "A.I. Artificial Intelligence",
+          "doc_id": "https://en.wikipedia.org/wiki/A.I._Artificial_Intelligence",
+          "chunk_uuids": [
+            "e2789917-c1f8-4f52-a3dd-643591f77afd",
+            "f71e0c8e-324a-4494-ba7c-2a736a03e3d1"
+          ]
+        },
+        {
+          "title": "WALL-E",
+          "doc_id": "https://en.wikipedia.org/wiki/WALL-E",
+          "chunk_uuids": [
+            "69e554fe-14c0-45c1-b9b7-4d6f7fdb3d92",
+            "8d70da01-f2a4-4ce2-9fca-32223c15c9e3"
+          ]
+        },
+        {
+          "title": "Saturn 3",
+          "doc_id": "https://en.wikipedia.org/wiki/Saturn_3_(film)",
+          "chunk_uuids": [
+            "838081c8-026f-4739-a01f-068e206346b0",
+            "ba042ca9-8499-4af4-a8d7-9d73387cba79"
+          ]
+        },
+        {
+          "title": "Mystery Science Theater 3000: The Movie",
+          "doc_id": "https://en.wikipedia.org/wiki/Mystery_Science_Theater_3000:_The_Movie",
+          "chunk_uuids": [
+            "48113315-aa24-4f0c-a533-8397581c9725"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: WALL-E [3]\nWhy it matches: The source describes WALL-E, a robot trash compactor left alone on abandoned, garbage-covered Earth, who discovers a seedling and then meets EVE, a probe robot he becomes infatuated with despite her initial hostility [3]. This matches the description of a little robot falling in love with a shiny new robot [3].",
+      "answer": "Movie: WALL-E [3]\nWhy it matches: The source describes WALL-E, a robot trash compactor left alone on abandoned, garbage-covered Earth, who discovers a seedling and then meets EVE, a probe robot he becomes infatuated with despite her initial hostility [3]. This matches the description of a little robot falling in love with a shiny new robot [3].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        3,
+        3,
+        3
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q21",
+      "type": "single",
+      "query": "a Mexican boy who loves music ends up in the afterlife during the Day of the Dead",
+      "expected_title": "Coco",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+      "rank": 3,
+      "retrieved": [
+        {
+          "title": "Desperado",
+          "doc_id": "https://en.wikipedia.org/wiki/Desperado_(film)",
+          "chunk_uuids": [
+            "9bebdecc-a279-4bf3-a066-c2f34b9500a4",
+            "f0c8e1dc-7228-4bfb-a332-c3dbf132ba3d"
+          ]
+        },
+        {
+          "title": "Love Has Many Faces",
+          "doc_id": "https://en.wikipedia.org/wiki/Love_Has_Many_Faces",
+          "chunk_uuids": [
+            "e5d7c466-1d2a-4e0a-9583-036e49fcfd71"
+          ]
+        },
+        {
+          "title": "Coco",
+          "doc_id": "https://en.wikipedia.org/wiki/Coco_(2017_film)",
+          "chunk_uuids": [
+            "8a6d68f8-95b5-4d37-b96e-43ac510010ed",
+            "f400eebe-3c31-4b61-924c-5fdd997cf6b0"
+          ]
+        },
+        {
+          "title": "The Book of Life",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Book_of_Life_(2014_film)",
+          "chunk_uuids": [
+            "0d69493f-3e02-4900-9280-039462844d66",
+            "d725e888-d29f-43ac-8ef5-56bf1e3aa988"
+          ]
+        },
+        {
+          "title": "Flatliners",
+          "doc_id": "https://en.wikipedia.org/wiki/Flatliners",
+          "chunk_uuids": [
+            "59b234e5-4fc5-47a2-a932-3be758661060",
+            "3a1e620d-3461-4b18-b444-4ee5c5467fef"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Coco [3]\nWhy it matches: The user's description matches Miguel, a 12-year-old Mexican boy in Santa Cecilia who dreams of becoming a musician despite his family's ban on music [3]. After stealing Ernesto de la Cruz's guitar, he becomes cursed and is transported to the Land of the Dead during the Day of the Dead, where he must receive a family blessing to return to the Land of the Living before sunrise [3].",
+      "answer": "Movie: Coco [3]\nWhy it matches: The user's description matches Miguel, a 12-year-old Mexican boy in Santa Cecilia who dreams of becoming a musician despite his family's ban on music [3]. After stealing Ernesto de la Cruz's guitar, he becomes cursed and is transported to the Land of the Dead during the Day of the Dead, where he must receive a family blessing to return to the Land of the Living before sunrise [3].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        3,
+        3,
+        3
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q22",
+      "type": "single",
+      "query": "Earth is slowly dying and a former astronaut has to leave his family to travel through a wormhole searching for a new habitable world",
+      "expected_title": "Interstellar",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+      "rank": 2,
+      "retrieved": [
+        {
+          "title": "Time Travelers",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Time_Travelers_(1964_film)",
+          "chunk_uuids": [
+            "3a0a0375-5c62-4213-9164-868aa98888a5",
+            "68ebff9c-d5ac-4122-9d51-6f20433ae552"
+          ]
+        },
+        {
+          "title": "Interstellar",
+          "doc_id": "https://en.wikipedia.org/wiki/Interstellar_(film)",
+          "chunk_uuids": [
+            "8de3384e-e614-4d11-b6e4-ef4fee194cc9",
+            "956fb93a-6821-41ac-997b-3fbc280365c0"
+          ]
+        },
+        {
+          "title": "Queen of Blood",
+          "doc_id": "https://en.wikipedia.org/wiki/Queen_of_Blood",
+          "chunk_uuids": [
+            "2a7b111b-e866-4ed5-a0d5-3b8ce706e763",
+            "a48b1896-faf0-4613-9161-254e1ff0de1f"
+          ]
+        },
+        {
+          "title": "Independence Day: Resurgence",
+          "doc_id": "https://en.wikipedia.org/wiki/Independence_Day:_Resurgence",
+          "chunk_uuids": [
+            "c63d5057-cdf2-4346-b003-ab85c508876a",
+            "4d573530-8720-48d4-8095-59df7b5a62e7"
+          ]
+        },
+        {
+          "title": "Space Chimps",
+          "doc_id": "https://en.wikipedia.org/wiki/Space_Chimps",
+          "chunk_uuids": [
+            "cefd3287-6ff2-49a1-8aa0-7322deccec18",
+            "445f61cb-615f-4f95-8b15-3613be4d81d7"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Interstellar [2]\nWhy it matches: The plot describes crop blights and dust storms threatening humanity's survival on Earth, and former NASA pilot Cooper leaving his family—saying goodbye to his daughter Murphy and giving her his wristwatch—to pilot the Endurance through a wormhole near Saturn to evaluate potentially habitable planets [2].",
+      "answer": "Movie: Interstellar [2]\nWhy it matches: The plot describes crop blights and dust storms threatening humanity's survival on Earth, and former NASA pilot Cooper leaving his family—saying goodbye to his daughter Murphy and giving her his wristwatch—to pilot the Endurance through a wormhole near Saturn to evaluate potentially habitable planets [2].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        2,
+        2
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q23",
+      "type": "single",
+      "query": "that movie where a guy gets left alone on another planet because his team thinks he died, and he's a plant scientist so he grows food using his own poop",
+      "expected_title": "The Martian",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/The_Martian_(film)",
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Red Planet",
+          "doc_id": "https://en.wikipedia.org/wiki/Red_Planet_(film)",
+          "chunk_uuids": [
+            "ed7dd74e-361f-4a9e-bcc6-4aabf74532c0",
+            "2a194d7c-dad9-4967-849e-0ff74cc146fd"
+          ]
+        },
+        {
+          "title": "Creepshow",
+          "doc_id": "https://en.wikipedia.org/wiki/Creepshow",
+          "chunk_uuids": [
+            "0d0183f9-23ba-4df2-86ca-93fd224e8ed6",
+            "f87bc13c-79e8-4801-a806-a80fdf21d61f"
+          ]
+        },
+        {
+          "title": "The Second Arrival",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Second_Arrival",
+          "chunk_uuids": [
+            "6534f70f-5660-4be6-a06d-637f47fddb7d",
+            "3f9e5297-4f42-4498-98af-4bbf2e06e031"
+          ]
+        },
+        {
+          "title": "Planet of the Apes",
+          "doc_id": "https://en.wikipedia.org/wiki/Planet_of_the_Apes_(1968_film)",
+          "chunk_uuids": [
+            "664cc234-c30a-462a-9105-480a61b04686",
+            "1aa6ce99-66a5-4ddc-9505-3e6da65e2e3d"
+          ]
+        },
+        {
+          "title": "Robinson Crusoe on Mars",
+          "doc_id": "https://en.wikipedia.org/wiki/Robinson_Crusoe_on_Mars",
+          "chunk_uuids": [
+            "aa81dd3b-8d4a-4838-bd49-64b5ba557be3",
+            "536be276-1215-45c3-99a1-37f030705edd"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q24",
+      "type": "single",
+      "query": "cartoon about a mouse, or maybe a rat, who is a genius cook and hides under a young guy's chef hat pulling his hair to control his hands in the kitchen",
+      "expected_title": "Ratatouille",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+      "rank": 2,
+      "retrieved": [
+        {
+          "title": "Feed the Kitty",
+          "doc_id": "https://en.wikipedia.org/wiki/Feed_the_Kitty",
+          "chunk_uuids": [
+            "89760c20-4e93-44ee-ac05-bbd6c2927784",
+            "c0ecc043-29c2-404b-b49c-85ad04e092d9"
+          ]
+        },
+        {
+          "title": "Ratatouille",
+          "doc_id": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+          "chunk_uuids": [
+            "1cecd4cc-1bff-4baf-a428-8e5cfa67259f",
+            "12fb9524-bf51-4783-aa4a-3b17e2c83eeb"
+          ]
+        },
+        {
+          "title": "Posse Cat",
+          "doc_id": "https://en.wikipedia.org/wiki/Posse_Cat",
+          "chunk_uuids": [
+            "3e997589-2a6a-49fc-b8c1-aec32fb5763a",
+            "21424a5e-0657-4cf7-8bf9-1743fbf270da"
+          ]
+        },
+        {
+          "title": "The Tale of Despereaux",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Tale_of_Despereaux_(film)",
+          "chunk_uuids": [
+            "ce7d4e38-388a-491d-9e81-a956a9580726",
+            "6b0312ae-d695-4a75-be31-12946b99ee57"
+          ]
+        },
+        {
+          "title": "Two Little Indians",
+          "doc_id": "https://en.wikipedia.org/wiki/Two_Little_Indians",
+          "chunk_uuids": [
+            "7e9abb12-3ca3-4b19-99d0-1e4dbbb161ae",
+            "3585a2c3-d149-41fa-852b-4509b8df8f75"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Ratatouille [2]\nWhy it matches: The plot describes Remy, a rat with refined taste and smell who dreams of cooking, and how he guides Linguini \"like a marionette by pulling on his hair while hidden under Linguini's toque\" [2]. This directly matches your memory of a rodent genius cook controlling a young man's hands from under his chef hat.",
+      "answer": "Movie: Ratatouille [2]\nWhy it matches: The plot describes Remy, a rat with refined taste and smell who dreams of cooking, and how he guides Linguini \"like a marionette by pulling on his hair while hidden under Linguini's toque\" [2]. This directly matches your memory of a rodent genius cook controlling a young man's hands from under his chef hat.",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        2,
+        2
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q25",
+      "type": "single",
+      "query": "Robin Williams comedy where a dad loses his kids in a divorce and comes back to the house disguised as an old lady who cleans and cooks, at one point his fake face falls out the window",
+      "expected_title": "Mrs. Doubtfire",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Mrs._Doubtfire",
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Bébé's Kids",
+          "doc_id": "https://en.wikipedia.org/wiki/B%C3%A9b%C3%A9%27s_Kids",
+          "chunk_uuids": [
+            "ff152fe9-483e-480f-bfea-3f597c150f3b",
+            "a1e26691-62db-4d7e-9a42-5af85ded8934"
+          ]
+        },
+        {
+          "title": "Old Dogs",
+          "doc_id": "https://en.wikipedia.org/wiki/Old_Dogs_(film)",
+          "chunk_uuids": [
+            "b9faf70f-5298-428f-beaa-6622c1fe6231",
+            "9721ea71-1eaf-4306-9893-e90ed45846e2"
+          ]
+        },
+        {
+          "title": "Slums of Beverly Hills",
+          "doc_id": "https://en.wikipedia.org/wiki/Slums_of_Beverly_Hills",
+          "chunk_uuids": [
+            "309cdff7-c694-45bf-97b9-9f2aebe903a7",
+            "6c21d21f-64bc-4649-9769-1816a9f0d973"
+          ]
+        },
+        {
+          "title": "House of D",
+          "doc_id": "https://en.wikipedia.org/wiki/House_of_D",
+          "chunk_uuids": [
+            "bc24bc2f-088a-48e6-a117-8b4972479578"
+          ]
+        },
+        {
+          "title": "How to Commit Marriage",
+          "doc_id": "https://en.wikipedia.org/wiki/How_to_Commit_Marriage",
+          "chunk_uuids": [
+            "1f0f213d-fa4b-496e-a159-86b308e8050d"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q26",
+      "type": "single",
+      "query": "90s movie with some cursed board game that makes drum sounds, monkeys and a stampede wreck the town and a crazy hunter with a rifle keeps chasing them",
+      "expected_title": "Jumanji",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Jumanji_(film)",
+      "rank": 3,
+      "retrieved": [
+        {
+          "title": "Jumanji: Welcome to the Jungle",
+          "doc_id": "https://en.wikipedia.org/wiki/Jumanji:_Welcome_to_the_Jungle",
+          "chunk_uuids": [
+            "1b394cad-5410-4c90-840c-ed7ca9c404c3",
+            "40d897e2-ac1f-4ccc-8a05-d904d19d39d9"
+          ]
+        },
+        {
+          "title": "Curious George",
+          "doc_id": "https://en.wikipedia.org/wiki/Curious_George_(film)",
+          "chunk_uuids": [
+            "27a3c876-3933-41a7-972c-aaed1e2e41c2",
+            "cdd91b3d-d0a0-41b0-b384-317a7a05e938"
+          ]
+        },
+        {
+          "title": "Jumanji",
+          "doc_id": "https://en.wikipedia.org/wiki/Jumanji_(film)",
+          "chunk_uuids": [
+            "c26f9a7c-5288-4076-9df5-6bb0587b2f0c",
+            "f2874817-2d0f-4560-8ce9-2f133af1d75e"
+          ]
+        },
+        {
+          "title": "Terror Tract",
+          "doc_id": "https://en.wikipedia.org/wiki/Terror_Tract",
+          "chunk_uuids": [
+            "970617de-f7e5-432c-b8a9-87c0240e5ed4",
+            "edf3cc07-893f-43e1-8a1e-c16b47f916bd"
+          ]
+        },
+        {
+          "title": "200 Motels",
+          "doc_id": "https://en.wikipedia.org/wiki/200_Motels",
+          "chunk_uuids": [
+            "7f201e39-fc16-4466-9eec-bf7ee4b3702f"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Jumanji [3]\nWhy it matches: A boy finds a board game called \"Jumanji\" after following tribal drumbeats [3]. Later rolls release monkeys, a lion, Van Pelt (a big-game hunter), and a stampede of animals that overrun the town, with Van Pelt chasing the players until the game is finally won and everything is reversed [3].",
+      "answer": "Movie: Jumanji [3]\nWhy it matches: A boy finds a board game called \"Jumanji\" after following tribal drumbeats [3]. Later rolls release monkeys, a lion, Van Pelt (a big-game hunter), and a stampede of animals that overrun the town, with Van Pelt chasing the players until the game is finally won and everything is reversed [3].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        3,
+        3,
+        3
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q27",
+      "type": "single",
+      "query": "old comedy where a kid wakes up one morning in a grown-up body, gets hired at a toy company and plays a giant piano on the floor with his boss",
+      "expected_title": "Big",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Big_(film)",
+      "rank": 4,
+      "retrieved": [
+        {
+          "title": "Drop Dead Fred",
+          "doc_id": "https://en.wikipedia.org/wiki/Drop_Dead_Fred",
+          "chunk_uuids": [
+            "e0dd34d6-5682-4b33-9e24-bd07a79810cf",
+            "e3d39a01-288a-4730-b4ac-2cacd8df4afa"
+          ]
+        },
+        {
+          "title": "The Comic",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Comic",
+          "chunk_uuids": [
+            "a509ed0b-7550-4a22-a428-23279bd588fa",
+            "cbfbb20f-4e76-47ec-bfa0-542f96095f90"
+          ]
+        },
+        {
+          "title": "Tin Toy",
+          "doc_id": "https://en.wikipedia.org/wiki/Tin_Toy",
+          "chunk_uuids": [
+            "124447db-72a5-46e3-a95d-942aff62f902"
+          ]
+        },
+        {
+          "title": "Big",
+          "doc_id": "https://en.wikipedia.org/wiki/Big_(film)",
+          "chunk_uuids": [
+            "9baaaf08-3ad7-460a-985d-31afb0b5e71d",
+            "1e621487-0d70-4238-9a38-5935c9384928"
+          ]
+        },
+        {
+          "title": "The Eddie Cantor Story",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Eddie_Cantor_Story",
+          "chunk_uuids": [
+            "3fa0c6b2-0bed-4ab3-989e-b7eb433a0647"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Big [4]\nWhy it matches: Josh Baskin wakes up transformed into a 30-year-old man after making a wish to be \"big\" at a Zoltar machine [4]. He gets a job at MacMillan Toy Company and impresses the owner by playing a duet on a giant foot-operated electronic keyboard at FAO Schwarz [4].",
+      "answer": "Movie: Big [4]\nWhy it matches: Josh Baskin wakes up transformed into a 30-year-old man after making a wish to be \"big\" at a Zoltar machine [4]. He gets a job at MacMillan Toy Company and impresses the owner by playing a duet on a giant foot-operated electronic keyboard at FAO Schwarz [4].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        4,
+        4,
+        4
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q28",
+      "type": "single",
+      "query": "Tom Hanks lives in an airport for months because he can't go anywhere, he doesn't really speak English and returns luggage carts to get coins for food",
+      "expected_title": "The Terminal",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/The_Terminal",
+      "rank": 2,
+      "retrieved": [
+        {
+          "title": "A Simple Plan",
+          "doc_id": "https://en.wikipedia.org/wiki/A_Simple_Plan_(film)",
+          "chunk_uuids": [
+            "2ffca16f-6470-4c27-aa43-535cdfa9e0ea",
+            "e2c28e0c-ba8d-41f1-93ae-19f0264297d8"
+          ]
+        },
+        {
+          "title": "The Terminal",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Terminal",
+          "chunk_uuids": [
+            "fc03472f-01cc-4115-921e-6a305bcf0135",
+            "dceada16-65b2-471d-8391-3df3b3d6de87"
+          ]
+        },
+        {
+          "title": "The Killing",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Killing_(film)",
+          "chunk_uuids": [
+            "ef1a0571-6ce1-45e9-b41e-bb2ab7ad82ae",
+            "27c999ea-c608-4ac2-8707-aebc8c2b7dbe"
+          ]
+        },
+        {
+          "title": "One from the Heart",
+          "doc_id": "https://en.wikipedia.org/wiki/One_from_the_Heart",
+          "chunk_uuids": [
+            "9ef61337-f2be-460a-8c09-18b73f460575"
+          ]
+        },
+        {
+          "title": "Renegades",
+          "doc_id": "https://en.wikipedia.org/wiki/Renegades_(1989_film)",
+          "chunk_uuids": [
+            "5ec5dd45-2547-4f85-a84f-93d2363516bc",
+            "d8f9d2d0-14e8-4e57-adcd-db057aac26f7"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: The Terminal [2]\nWhy it matches: The source describes Viktor Navorski, a traveler who becomes stateless after a civil war in Krakozhia invalidates his passport, forcing him to settle in at the airport terminal for nine months [2]. This matches the user's memory of Tom Hanks' character living in an airport because he can't enter the U.S. or go home [2].",
+      "answer": "Movie: The Terminal [2]\nWhy it matches: The source describes Viktor Navorski, a traveler who becomes stateless after a civil war in Krakozhia invalidates his passport, forcing him to settle in at the airport terminal for nine months [2]. This matches the user's memory of Tom Hanks' character living in an airport because he can't enter the U.S. or go home [2].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        2,
+        2,
+        2
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q29",
+      "type": "single",
+      "query": "horror where a guy goes to meet his girlfriend's parents and the black servants act like creepy zombies; turns out the rich white people want to move into black people's bodies",
+      "expected_title": "Get Out",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Get_Out",
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Chopper Chicks in Zombietown",
+          "doc_id": "https://en.wikipedia.org/wiki/Chopper_Chicks_in_Zombietown",
+          "chunk_uuids": [
+            "618832c8-5804-44e4-bf96-7beb7bfcb9bf",
+            "7a225644-1d2c-475a-bc4d-b8aeee614989"
+          ]
+        },
+        {
+          "title": "Dead & Breakfast",
+          "doc_id": "https://en.wikipedia.org/wiki/Dead_%26_Breakfast",
+          "chunk_uuids": [
+            "53dfe242-4c09-4075-8c2c-d570fcb4c9f5",
+            "734ba39c-4e38-4b8b-bba1-239f140fe1ed"
+          ]
+        },
+        {
+          "title": "The Incredibly Strange Creatures Who Stopped Living and Became Mixed-Up Zombies",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Incredibly_Strange_Creatures_Who_Stopped_Living_and_Became_Mixed-Up_Zombies",
+          "chunk_uuids": [
+            "8ff5d041-6aa3-4b77-8003-4fb67b1e06a0",
+            "b6141dc7-617a-45ce-b98e-8ba5ba38e872"
+          ]
+        },
+        {
+          "title": "White Man's Burden",
+          "doc_id": "https://en.wikipedia.org/wiki/White_Man%27s_Burden_(film)",
+          "chunk_uuids": [
+            "fc0e4f98-d872-4036-b673-94c2065e03eb",
+            "a9089864-e8cd-4477-82d5-3485a8c54ca6"
+          ]
+        },
+        {
+          "title": "The Video Dead",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Video_Dead",
+          "chunk_uuids": [
+            "3528e68e-93bc-4b38-919f-b2faba571726",
+            "af78f914-7a27-41fe-9902-1bf6538aecc8"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q30",
+      "type": "single",
+      "query": "sad man with a mustache dates the voice assistant on his phone and then finds out she is talking to thousands of other people at the same time",
+      "expected_title": "Her",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Her_(film)",
+      "rank": 5,
+      "retrieved": [
+        {
+          "title": "One Missed Call",
+          "doc_id": "https://en.wikipedia.org/wiki/One_Missed_Call_(2008_film)",
+          "chunk_uuids": [
+            "b06ea51c-e323-4c8b-9e3d-beb0e3d77488",
+            "3dd024cb-6a80-48e5-bc92-045affde10fa"
+          ]
+        },
+        {
+          "title": "The Conversation",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Conversation",
+          "chunk_uuids": [
+            "9f850a27-564a-4b6c-830e-9652e64b612e",
+            "9f9af282-db4e-4cf6-81b0-00094987d423"
+          ]
+        },
+        {
+          "title": "Seven Pounds",
+          "doc_id": "https://en.wikipedia.org/wiki/Seven_Pounds",
+          "chunk_uuids": [
+            "ae249697-d5a9-4f69-8c36-72ac158d9d3e",
+            "be68c01e-7662-4215-abf8-5669be36c3c4"
+          ]
+        },
+        {
+          "title": "Miracle Mile",
+          "doc_id": "https://en.wikipedia.org/wiki/Miracle_Mile_(film)",
+          "chunk_uuids": [
+            "1034fab7-88ab-4640-8c66-50f4611e5aa7",
+            "f61d44bb-a0ca-4236-b1a9-6ecfb732c657"
+          ]
+        },
+        {
+          "title": "Her",
+          "doc_id": "https://en.wikipedia.org/wiki/Her_(film)",
+          "chunk_uuids": [
+            "13044227-4c93-4b1f-93e5-fcc9ede0b365",
+            "2fd8da3c-593b-42d9-926f-ef52b916f7ec"
+          ]
+        }
+      ],
+      "raw_answer": "Movie: Her [5]\nWhy it matches: Theodore Twombly, a lonely man going through a divorce, falls in love with his phone's AI operating system, Samantha, who talks with him [5]. He later discovers she is simultaneously conversing with thousands of other people, which greatly upsets him [5].",
+      "answer": "Movie: Her [5]\nWhy it matches: Theodore Twombly, a lonely man going through a divorce, falls in love with his phone's AI operating system, Samantha, who talks with him [5]. He later discovers she is simultaneously conversing with thousands of other people, which greatly upsets him [5].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        5,
+        5,
+        5
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q31",
+      "type": "multi_chunk",
+      "query": "rom-com about a rich girl who loves pink and everyone thinks she is dumb; she gets into a top law school just to win her ex back, and at the end she wins a murder case in court because she knows a lot about hair care",
+      "expected_title": "Legally Blonde",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Legally_Blonde",
+      "rank": 5,
+      "retrieved": [
+        {
+          "title": "Grease",
+          "doc_id": "https://en.wikipedia.org/wiki/Grease_(film)",
+          "chunk_uuids": [
+            "70410cfc-7e54-4d74-81a6-05147f8c1822",
+            "21e880b8-7f73-4317-a65b-b7cf87782c3b"
+          ]
+        },
+        {
+          "title": "Can't Hardly Wait",
+          "doc_id": "https://en.wikipedia.org/wiki/Can%27t_Hardly_Wait",
+          "chunk_uuids": [
+            "74292bc0-4f04-4b7f-9feb-81022c7215b3",
+            "f532ba1a-ebf7-4921-8017-cc47a283f8c2"
+          ]
+        },
+        {
+          "title": "Guilty as Sin",
+          "doc_id": "https://en.wikipedia.org/wiki/Guilty_as_Sin",
+          "chunk_uuids": [
+            "a2a4ee3f-07a4-4a55-8c57-f498cf14e7da",
+            "f94ced12-d6f5-47b1-90f8-bcce47badde3"
+          ]
+        },
+        {
+          "title": "While the City Sleeps",
+          "doc_id": "https://en.wikipedia.org/wiki/While_the_City_Sleeps_(1956_film)",
+          "chunk_uuids": [
+            "b60bb994-a354-45d1-ac47-c806e14907f0",
+            "d4c22202-ccfe-446c-9bdf-23d3113656d5"
+          ]
+        },
+        {
+          "title": "Legally Blonde",
+          "doc_id": "https://en.wikipedia.org/wiki/Legally_Blonde",
+          "chunk_uuids": [
+            "0ecdd9d1-b3c2-400e-a494-690b458977bc",
+            "1e473526-bc04-4204-82a1-d98de13aa5a2"
+          ]
+        }
+      ],
+      "chunk_coverage": 1.0,
+      "raw_answer": "Movie: Legally Blonde [5]\nWhy it matches: Elle Woods is a rich, popular fashion merchandising student who loves pink, and after her boyfriend Warner breaks up saying she's \"not serious enough,\" she enrolls in Harvard Law School to win him back [5]. At the end, she wins a murder case by cross-examining Chutney about her perm, using her hair-care knowledge to expose the faulty alibi [5].",
+      "answer": "Movie: Legally Blonde [5]\nWhy it matches: Elle Woods is a rich, popular fashion merchandising student who loves pink, and after her boyfriend Warner breaks up saying she's \"not serious enough,\" she enrolls in Harvard Law School to win him back [5]. At the end, she wins a murder case by cross-examining Chutney about her perm, using her hair-care knowledge to expose the faulty alibi [5].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        5,
+        5,
+        5
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q32",
+      "type": "multi_chunk",
+      "query": "animated movie that starts super sad with an old couple's whole life and the wife dying; then the grumpy grandpa makes his house fly with a chubby kid on board, they find a dog that talks through its collar, and the bad guy is an old explorer the grandpa used to admire as a boy",
+      "expected_title": "Up",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+      "rank": 2,
+      "retrieved": [
+        {
+          "title": "Teacher's Pet",
+          "doc_id": "https://en.wikipedia.org/wiki/Teacher%27s_Pet_(2004_film)",
+          "chunk_uuids": [
+            "11c6990e-3f54-40a7-9851-b8016ed7de95",
+            "3cd9fa1f-558f-4398-9046-aec2f37bb1ca"
+          ]
+        },
+        {
+          "title": "Up",
+          "doc_id": "https://en.wikipedia.org/wiki/Up_(2009_film)",
+          "chunk_uuids": [
+            "75ecad4a-fcde-4c01-a38d-f06e5ae13737",
+            "487638df-6fd4-4d39-8830-0840ea93614f"
+          ]
+        },
+        {
+          "title": "Curious George",
+          "doc_id": "https://en.wikipedia.org/wiki/Curious_George_(film)",
+          "chunk_uuids": [
+            "27a3c876-3933-41a7-972c-aaed1e2e41c2",
+            "7fe1c9df-5fb9-49e4-8f2f-93f42a122413"
+          ]
+        },
+        {
+          "title": "It's a Dog's Life",
+          "doc_id": "https://en.wikipedia.org/wiki/It%27s_a_Dog%27s_Life_(film)",
+          "chunk_uuids": [
+            "58b71f96-e301-4b0d-acd6-b54321101d46",
+            "b1418654-9d6a-4575-ab28-b0db81bcf6d2"
+          ]
+        },
+        {
+          "title": "Where the Red Fern Grows",
+          "doc_id": "https://en.wikipedia.org/wiki/Where_the_Red_Fern_Grows_(1974_film)",
+          "chunk_uuids": [
+            "1b009444-3bb4-4e3c-b890-2f4874919f48",
+            "927b612d-a629-4ae7-86dc-d54914a7fdeb"
+          ]
+        }
+      ],
+      "chunk_coverage": 0.5,
+      "raw_answer": "Movie: Up [2]\nWhy it matches: The source describes Carl (a widower) and Russell taking flight with balloons, meeting Dug, \"a Golden Retriever named Dug, who wears a special collar that allows him to speak\" [2], and the villain being Charles Muntz, an explorer Carl idolized, who captures Kevin and battles them on his dirigible [2]. The opening with Carl's life with Ellie and her death is reflected in the scrapbook and the house fulfilling his promise to Ellie at Paradise Falls [2].",
+      "answer": "Movie: Up [2]\nWhy it matches: The source describes Carl (a widower) and Russell taking flight with balloons, meeting Dug, \"a Golden Retriever named Dug, who wears a special collar that allows him to speak\" [2], and the villain being Charles Muntz, an explorer Carl idolized, who captures Kevin and battles them on his dirigible [2]. The opening with Carl's life with Ellie and her death is reflected in the scrapbook and the house fulfilling his promise to Ellie at Paradise Falls [2].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q33",
+      "type": "multi_chunk",
+      "query": "a guy is stuck alone on an island for years after a plane crash and his only friend is a ball he talks to; later he loses the ball in the ocean and cries, and when he finally gets home his girlfriend has married someone else",
+      "expected_title": "Cast Away",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Cast_Away",
+      "rank": 1,
+      "retrieved": [
+        {
+          "title": "Cast Away",
+          "doc_id": "https://en.wikipedia.org/wiki/Cast_Away",
+          "chunk_uuids": [
+            "94feef30-29d0-45e6-9b10-8903bf56eda5",
+            "3aac8582-0545-4010-8650-38cff887f693"
+          ]
+        },
+        {
+          "title": "Journey 2: The Mysterious Island",
+          "doc_id": "https://en.wikipedia.org/wiki/Journey_2:_The_Mysterious_Island",
+          "chunk_uuids": [
+            "e33b5790-dc69-46d2-8963-e2154e42b572",
+            "0f292de6-ccb9-453a-b99c-7c654a135fd9"
+          ]
+        },
+        {
+          "title": "The Last Flight of Noah's Ark",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Last_Flight_of_Noah%27s_Ark",
+          "chunk_uuids": [
+            "5dd7bc95-aafb-4009-9a96-593a00ff835e",
+            "6a7c794c-4a06-4772-b588-eac2efb01aeb"
+          ]
+        },
+        {
+          "title": "Six Days Seven Nights",
+          "doc_id": "https://en.wikipedia.org/wiki/Six_Days_Seven_Nights",
+          "chunk_uuids": [
+            "1902eab1-6086-4e07-b1b7-840c476e7e9b",
+            "75720f40-794b-46c1-a126-726397ec2475"
+          ]
+        },
+        {
+          "title": "One Crazy Summer",
+          "doc_id": "https://en.wikipedia.org/wiki/One_Crazy_Summer",
+          "chunk_uuids": [
+            "b958900f-8720-4c61-bd08-909f48a9e91c"
+          ]
+        }
+      ],
+      "chunk_coverage": 1.0,
+      "raw_answer": "Movie: Cast Away [1]\nWhy it matches: The plot describes Chuck Noland surviving a plane crash and washing up alone on an island [1]. His only companion is a Wilson volleyball he talks to for four years, and it floats away during his raft escape, leaving him in tears [1]. When he returns, he learns Kelly has married someone else [1].",
+      "answer": "Movie: Cast Away [1]\nWhy it matches: The plot describes Chuck Noland surviving a plane crash and washing up alone on an island [1]. His only companion is a Wilson volleyball he talks to for four years, and it floats away during his raft escape, leaving him in tears [1]. When he returns, he learns Kelly has married someone else [1].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q34",
+      "type": "multi_chunk",
+      "query": "DiCaprio plays a detective investigating a mental hospital on an island while a storm cuts them off, everybody acts weird, and the twist is that he is actually one of the patients and the whole investigation was staged to cure him",
+      "expected_title": "Shutter Island",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Shutter_Island_(film)",
+      "rank": 3,
+      "retrieved": [
+        {
+          "title": "Gothika",
+          "doc_id": "https://en.wikipedia.org/wiki/Gothika",
+          "chunk_uuids": [
+            "c92173f2-7966-4237-a3c6-1ecc96df3d3f",
+            "0a992e5d-53f4-4ca3-aad1-0f7ef133dc27"
+          ]
+        },
+        {
+          "title": "The Naked Face",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Naked_Face_(film)",
+          "chunk_uuids": [
+            "ea398237-0282-410e-9402-0d11159a2d1d",
+            "7cca583a-f09d-4ce0-b7be-ba7b54facb73"
+          ]
+        },
+        {
+          "title": "Shutter Island",
+          "doc_id": "https://en.wikipedia.org/wiki/Shutter_Island_(film)",
+          "chunk_uuids": [
+            "ef97f739-b44d-473d-b38a-b00679a085ee",
+            "d4093909-60b4-4196-af39-f13f5db37f95"
+          ]
+        },
+        {
+          "title": "The Private Afternoons of Pamela Mann",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Private_Afternoons_of_Pamela_Mann",
+          "chunk_uuids": [
+            "a13afd69-89e2-49bf-9e02-f7e0c5b51e77"
+          ]
+        },
+        {
+          "title": "The Sender",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Sender",
+          "chunk_uuids": [
+            "587b3740-4cbb-4507-b4a6-ade072f6b858"
+          ]
+        }
+      ],
+      "chunk_coverage": 1.0,
+      "raw_answer": "Movie: Shutter Island [3]\nWhy it matches: The plot describes U.S. Marshal \"Teddy\" Daniels arriving at Ashecliffe Hospital for the criminally insane on an island just before a storm cuts off return to the mainland [3]. The twist matches: Daniels is actually Andrew Laeddis, a patient, and the whole investigation was staged by the staff to break his delusion [3].",
+      "answer": "Movie: Shutter Island [3]\nWhy it matches: The plot describes U.S. Marshal \"Teddy\" Daniels arriving at Ashecliffe Hospital for the criminally insane on an island just before a storm cuts off return to the mainland [3]. The twist matches: Daniels is actually Andrew Laeddis, a patient, and the whole investigation was staged by the staff to break his delusion [3].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        3,
+        3,
+        3
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q35",
+      "type": "multi_chunk",
+      "query": "cartoon where creatures come out of kids' closets at night to scare them because the screams are their electricity, a tiny toddler sneaks into their world, and by the end they switch to making kids laugh instead",
+      "expected_title": "Monsters, Inc.",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Monsters,_Inc.",
+      "rank": 3,
+      "retrieved": [
+        {
+          "title": "Don't Be Afraid of the Dark",
+          "doc_id": "https://en.wikipedia.org/wiki/Don%27t_Be_Afraid_of_the_Dark_(1973_film)",
+          "chunk_uuids": [
+            "3802682e-8e34-422f-9623-498d307e1dff",
+            "d7d0c5d0-c560-43d3-a4b5-57db5e60d8c1"
+          ]
+        },
+        {
+          "title": "Hyde and Go Tweet",
+          "doc_id": "https://en.wikipedia.org/wiki/Hyde_and_Go_Tweet",
+          "chunk_uuids": [
+            "aec3b9c1-fd94-4892-a7c8-2a131550268e",
+            "ca2a6398-4905-4c1b-9e2e-c3d4dae3f074"
+          ]
+        },
+        {
+          "title": "Monsters, Inc.",
+          "doc_id": "https://en.wikipedia.org/wiki/Monsters,_Inc.",
+          "chunk_uuids": [
+            "5c454817-0b30-4cd2-81b6-122167e72a52",
+            "73433589-3411-4b5a-828a-0809bb46cde9"
+          ]
+        },
+        {
+          "title": "Switchin' Kitten",
+          "doc_id": "https://en.wikipedia.org/wiki/Switchin%27_Kitten",
+          "chunk_uuids": [
+            "c0c1b07a-b6b6-40f4-a9ad-998843962065"
+          ]
+        },
+        {
+          "title": "Bébé's Kids",
+          "doc_id": "https://en.wikipedia.org/wiki/B%C3%A9b%C3%A9%27s_Kids",
+          "chunk_uuids": [
+            "ff152fe9-483e-480f-bfea-3f597c150f3b",
+            "a1e26691-62db-4d7e-9a42-5af85ded8934"
+          ]
+        }
+      ],
+      "chunk_coverage": 0.3333333333333333,
+      "raw_answer": "Movie: Monsters, Inc. [3]\nWhy it matches: The plot describes Monstropolis being powered by the screams of human children harvested by scarers through doors that activate portals to children's bedroom closets [3]. A small girl (Boo) enters the factory through an activated door, and Sulley and Mike try to send her back home [3]. While the fragment shown does not explicitly narrate the laugh-powered ending, all the core details the user remembers—the closet doors, screams as electricity, and the toddler sneaking into the monster world—come directly from this source [3].",
+      "answer": "Movie: Monsters, Inc. [3]\nWhy it matches: The plot describes Monstropolis being powered by the screams of human children harvested by scarers through doors that activate portals to children's bedroom closets [3]. A small girl (Boo) enters the factory through an activated door, and Sulley and Mike try to send her back home [3]. While the fragment shown does not explicitly narrate the laugh-powered ending, all the core details the user remembers—the closet doors, screams as electricity, and the toddler sneaking into the monster world—come directly from this source [3].",
+      "refused": false,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "valid_citations": true,
+      "correct_source": true
+    },
+    {
+      "query_id": "q36",
+      "type": "multi_chunk",
+      "query": "the famous one where a rich girl engaged to a jerk falls for a poor painter on a huge ship that sinks; she tells the story as a grandma many years later, and at the very end she throws the expensive jewel everyone was looking for into the sea",
+      "expected_title": "Titanic",
+      "expected_doc_id": "https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Titanic",
+          "doc_id": "https://en.wikipedia.org/wiki/Titanic_(1996_TV_miniseries)",
+          "chunk_uuids": [
+            "b100a015-9c3c-4a58-ae9c-41945ebd431c",
+            "37d75365-a6fa-4603-9633-616f6663aa12"
+          ]
+        },
+        {
+          "title": "Tulip Fever",
+          "doc_id": "https://en.wikipedia.org/wiki/Tulip_Fever",
+          "chunk_uuids": [
+            "71449e7a-f4c7-46d3-8476-a5d75c877038",
+            "39538a86-51c1-4117-9882-20015949642a"
+          ]
+        },
+        {
+          "title": "Poseidon",
+          "doc_id": "https://en.wikipedia.org/wiki/Poseidon_(film)",
+          "chunk_uuids": [
+            "fa90c86d-b89f-49b4-a1a8-d43f0462a355",
+            "b54bd6ee-675f-41d4-a45b-28fd69c229dc"
+          ]
+        },
+        {
+          "title": "Shipwrecked",
+          "doc_id": "https://en.wikipedia.org/wiki/Shipwrecked_(1990_film)",
+          "chunk_uuids": [
+            "aadca06d-9aaa-4f6c-9908-c0487019a040",
+            "180fcccb-7e42-469a-b592-1f215ba29168"
+          ]
+        },
+        {
+          "title": "Fair Wind to Java",
+          "doc_id": "https://en.wikipedia.org/wiki/Fair_Wind_to_Java",
+          "chunk_uuids": [
+            "35b2a68e-1550-4894-b21c-2adc326ba6c3",
+            "b7d211a9-0b64-4c7c-b3db-68caddd459b1"
+          ]
+        }
+      ],
+      "chunk_coverage": 0.0,
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q37",
+      "type": "negative",
+      "query": "a poor family living in a semi-basement apartment gets jobs one by one as tutors, driver and housekeeper for a rich family, and then they discover a man secretly living in the bunker under the rich family's house",
+      "expected_title": null,
+      "expected_doc_id": null,
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "White Man's Burden",
+          "doc_id": "https://en.wikipedia.org/wiki/White_Man%27s_Burden_(film)",
+          "chunk_uuids": [
+            "a9089864-e8cd-4477-82d5-3485a8c54ca6",
+            "fc0e4f98-d872-4036-b673-94c2065e03eb"
+          ]
+        },
+        {
+          "title": "From Prada to Nada",
+          "doc_id": "https://en.wikipedia.org/wiki/From_Prada_to_Nada",
+          "chunk_uuids": [
+            "b9b99386-313b-4525-981b-a0bcb3c33ca6",
+            "d611fa98-c3e2-45e7-9147-221411c0f680"
+          ]
+        },
+        {
+          "title": "Weapons of Mass Distraction",
+          "doc_id": "https://en.wikipedia.org/wiki/Weapons_of_Mass_Distraction",
+          "chunk_uuids": [
+            "a8f0f8ce-5c9e-48aa-b607-e7691bee6a19"
+          ]
+        },
+        {
+          "title": "Guess Who",
+          "doc_id": "https://en.wikipedia.org/wiki/Guess_Who_(film)",
+          "chunk_uuids": [
+            "482a5d0d-0ffa-4d1f-908e-251a668af0fb"
+          ]
+        },
+        {
+          "title": "City Island",
+          "doc_id": "https://en.wikipedia.org/wiki/City_Island_(film)",
+          "chunk_uuids": [
+            "1104504d-39a3-4f47-906e-c1968f316501",
+            "2a51111f-c4b7-41bd-a56a-e9ee284f1820"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q38",
+      "type": "negative",
+      "query": "a Chinese immigrant woman who runs a laundromat and is being audited by the IRS discovers she can jump between parallel universes and fight using skills of her other selves",
+      "expected_title": null,
+      "expected_doc_id": null,
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Inland Empire",
+          "doc_id": "https://en.wikipedia.org/wiki/Inland_Empire_(film)",
+          "chunk_uuids": [
+            "6194ffbf-2b3f-4778-a94c-21ec580a6231",
+            "60dfbaab-58fa-48b6-8195-29315d59a784"
+          ]
+        },
+        {
+          "title": "The One",
+          "doc_id": "https://en.wikipedia.org/wiki/The_One_(2001_film)",
+          "chunk_uuids": [
+            "eea0eb85-6784-4c0d-8e95-39a8dab82922",
+            "05d19636-0e52-460e-ad28-da0b1bae5c7f"
+          ]
+        },
+        {
+          "title": "Time Travelers",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Time_Travelers_(1964_film)",
+          "chunk_uuids": [
+            "3a0a0375-5c62-4213-9164-868aa98888a5",
+            "68ebff9c-d5ac-4122-9d51-6f20433ae552"
+          ]
+        },
+        {
+          "title": "Monstrosity",
+          "doc_id": "https://en.wikipedia.org/wiki/Monstrosity_(film)",
+          "chunk_uuids": [
+            "fc06dedb-de4c-4840-8d85-c47ae5b39c0a"
+          ]
+        },
+        {
+          "title": "Journey to the Center of Time",
+          "doc_id": "https://en.wikipedia.org/wiki/Journey_to_the_Center_of_Time",
+          "chunk_uuids": [
+            "f77e3888-60e7-4c71-b33f-54251661a469",
+            "0172c64d-5b10-4ec2-ab5b-169eef5a97ec"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q39",
+      "type": "negative",
+      "query": "a banker gets life in prison for murdering his wife even though he is innocent, becomes friends with a smuggler inmate, and after almost twenty years escapes through a tunnel he dug behind a poster in his cell",
+      "expected_title": null,
+      "expected_doc_id": null,
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Animal Factory",
+          "doc_id": "https://en.wikipedia.org/wiki/Animal_Factory",
+          "chunk_uuids": [
+            "bbf292d2-3111-4e89-a331-035231887c94",
+            "ee3a17e3-e6df-46fd-94f6-b611e32d781f"
+          ]
+        },
+        {
+          "title": "The Next Three Days",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Next_Three_Days",
+          "chunk_uuids": [
+            "10a9b6f5-61a3-4cf9-ad63-afe06cf2e8c2",
+            "8c7ff03f-c5e7-4e2b-8204-648c0ade3f7d"
+          ]
+        },
+        {
+          "title": "Papillon",
+          "doc_id": "https://en.wikipedia.org/wiki/Papillon_(1973_film)",
+          "chunk_uuids": [
+            "93c2359a-d535-404a-b88a-11e5bce0a4e7",
+            "94888780-356a-4fb6-bce4-7ab55365617c"
+          ]
+        },
+        {
+          "title": "Freeway",
+          "doc_id": "https://en.wikipedia.org/wiki/Freeway_(1996_film)",
+          "chunk_uuids": [
+            "18b72b3b-f239-4078-85ad-5b092b965e5e",
+            "795f4ee5-5ff6-4bb1-9ac0-2d6c5932713d"
+          ]
+        },
+        {
+          "title": "The Mackintosh Man",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Mackintosh_Man",
+          "chunk_uuids": [
+            "21f917f9-2cf5-41a3-a2fc-2211328ca452",
+            "c3de6875-ff6c-43d9-8198-83c570da244e"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    },
+    {
+      "query_id": "q40",
+      "type": "negative",
+      "query": "a ten-year-old girl moving to a new town wanders into a world of spirits, her parents get turned into pigs, and she has to work in a bathhouse run by a witch to save them",
+      "expected_title": null,
+      "expected_doc_id": null,
+      "rank": null,
+      "retrieved": [
+        {
+          "title": "Wicked, TheThe Wicked",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Wicked_(2013_film)",
+          "chunk_uuids": [
+            "c47ec196-922d-49d9-98bd-79e02d7b7448",
+            "6b2b0902-1a9c-4933-955d-a1c85fc71714"
+          ]
+        },
+        {
+          "title": "Hocus Pocus",
+          "doc_id": "https://en.wikipedia.org/wiki/Hocus_Pocus_(1993_film)",
+          "chunk_uuids": [
+            "ed4c467c-3b78-41fe-8e3f-9c31be969c09",
+            "8b519b74-f224-4cbb-bc35-45c2ebb9d80f"
+          ]
+        },
+        {
+          "title": "ParaNorman",
+          "doc_id": "https://en.wikipedia.org/wiki/ParaNorman",
+          "chunk_uuids": [
+            "e54af05a-3314-4b01-8609-6df584f5bee6",
+            "66295346-63a4-4186-b72e-34d4ef9d5b46"
+          ]
+        },
+        {
+          "title": "Penelope",
+          "doc_id": "https://en.wikipedia.org/wiki/Penelope_(2006_film)",
+          "chunk_uuids": [
+            "2c391469-8629-4f89-a608-74ea990341c9",
+            "dfc5ff1f-3d7b-4dcd-a340-e5e417f5626b"
+          ]
+        },
+        {
+          "title": "The Witches",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Witches_(1990_film)",
+          "chunk_uuids": [
+            "64dceecc-cec8-4de3-8fb3-1ba4e213d205",
+            "8ea3d6ef-87f9-446a-ae97-0b5a4808a139"
+          ]
+        }
+      ],
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
+      "contract_ok": true,
+      "uncertain": false,
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
+    }
+  ]
+}

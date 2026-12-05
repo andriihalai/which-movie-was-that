@@ -27,7 +27,11 @@ def embed_query(query: str) -> list[float]:
     return ollama.embed(model=EMB_MODEL, input=[QUERY_PREFIX + query])["embeddings"][0]
 
 
-def search(query: str, top_k: int = 10, k: int = 60, weights: list[float] = [1.0, 1.0]):
+def search(query: str, top_k: int = 10, k: int = 60, weights: list[float] = [1.0, 1.0], group_size: int = 1):
+    """Hybrid (dense + BM25, fused with RRF) search, grouped by movie.
+
+    Returns up to top_k movies; each group holds up to group_size best chunks of that movie.
+    """
     qvec = embed_query(query)
     res = client.query_points_groups(
         COLLECTION,
@@ -45,10 +49,10 @@ def search(query: str, top_k: int = 10, k: int = 60, weights: list[float] = [1.0
         ],
         query=models.RrfQuery(rrf=models.Rrf(k=k, weights=weights)),
         group_by="doc_id",
-        group_size=1,
+        group_size=group_size,
         limit=top_k,
     )
-    
+
     return res
 
 
