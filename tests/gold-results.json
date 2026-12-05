@@ -1,15 +1,15 @@
 {
   "metrics": {
-    "recall@1": 0.2222,
+    "recall@1": 0.1667,
     "recall@5": 0.7778,
     "recall@5_by_type": {
       "single": 0.7667,
       "multi_chunk": 0.8333
     },
     "multi_chunk_coverage": 0.6389,
-    "valid_citation_rate": 0.7778,
-    "correct_source_rate": 0.7778,
-    "false_refusal_rate": 0.2222,
+    "valid_citation_rate": 0.8056,
+    "correct_source_rate": 0.75,
+    "false_refusal_rate": 0.1944,
     "uncertain_rate": 0.0,
     "correct_refusal_rate": 1.0,
     "counts": {
@@ -30,7 +30,7 @@
     "chunks_per_movie": 2,
     "refusal": "I could not find this movie in the provided sources.",
     "gold_set": "tests/gold-set.jsonl",
-    "seconds": 57.6
+    "seconds": 58.8
   },
   "per_query": [
     {
@@ -61,8 +61,8 @@
           "title": "Terror Tract",
           "doc_id": "https://en.wikipedia.org/wiki/Terror_Tract",
           "chunk_uuids": [
-            "9a998217-2438-4b21-8a3c-5bff16971da4",
-            "edf3cc07-893f-43e1-8a1e-c16b47f916bd"
+            "edf3cc07-893f-43e1-8a1e-c16b47f916bd",
+            "9a998217-2438-4b21-8a3c-5bff16971da4"
           ]
         },
         {
@@ -139,15 +139,15 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Die Hard [4]\nWhy it matches: The plot describes NYPD detective John McClane arriving at the Christmas party of his estranged wife Holly's employer when German terrorist Hans Gruber and his armed team seize the tower and take the guests hostage [4]. McClane, initially unnoticed, slips away and fights the terrorists throughout the building, matching the \"guy stuck at his wife's office holiday party\" description [4].",
-      "answer": "Movie: Die Hard [4]\nWhy it matches: The plot describes NYPD detective John McClane arriving at the Christmas party of his estranged wife Holly's employer when German terrorist Hans Gruber and his armed team seize the tower and take the guests hostage [4]. McClane, initially unnoticed, slips away and fights the terrorists throughout the building, matching the \"guy stuck at his wife's office holiday party\" description [4].",
+      "raw_answer": "Movie: Die Hard [4]\nWhy it matches: NYPD detective John McClane arrives at a Christmas Eve party at his estranged wife Holly's employer, the Nakatomi corporation, when German terrorist Hans Gruber and his heavily armed team seize the tower and take the guests hostage [4].\n\nAlternative: Java Heat [1] also involves terrorists and a hostage situation, but it is set in Indonesia and does not involve a wife's office holiday party.",
+      "answer": "Movie: Die Hard [4]\nWhy it matches: NYPD detective John McClane arrives at a Christmas Eve party at his estranged wife Holly's employer, the Nakatomi corporation, when German terrorist Hans Gruber and his heavily armed team seize the tower and take the guests hostage [4].\n\nAlternative: Java Heat [1] also involves terrorists and a hostage situation, but it is set in Indonesia and does not involve a wife's office holiday party.",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
         4,
         4,
-        4
+        1
       ],
       "valid_citations": true,
       "correct_source": true
@@ -258,8 +258,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Jurassic Park [1]\nWhy it matches: Experts like paleontologist Dr. Alan Grant and mathematician Ian Malcolm are invited to visit Hammond's new dinosaur theme park on Isla Nublar to certify it's safe [1]. Everything goes wrong when programmer Nedry sabotages security to steal embryos, the power fails, and the escaped T. rex and raptors attack the visitors [1].",
-      "answer": "Movie: Jurassic Park [1]\nWhy it matches: Experts like paleontologist Dr. Alan Grant and mathematician Ian Malcolm are invited to visit Hammond's new dinosaur theme park on Isla Nublar to certify it's safe [1]. Everything goes wrong when programmer Nedry sabotages security to steal embryos, the power fails, and the escaped T. rex and raptors attack the visitors [1].",
+      "raw_answer": "Movie: Jurassic Park [1]\nWhy it matches: A group of invited experts — Dr. Alan Grant, Dr. Ellie Sattler, and Ian Malcolm — visits Isla Nublar to inspect a new theme park populated with cloned dinosaurs [1]. The tour goes disastrously wrong when the security system fails, the fences shut down, and the Tyrannosaurus and Velociraptors escape and attack the visitors [1].",
+      "answer": "Movie: Jurassic Park [1]\nWhy it matches: A group of invited experts — Dr. Alan Grant, Dr. Ellie Sattler, and Ian Malcolm — visits Isla Nublar to inspect a new theme park populated with cloned dinosaurs [1]. The tour goes disastrously wrong when the security system fails, the fences shut down, and the Tyrannosaurus and Velociraptors escape and attack the visitors [1].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -320,8 +320,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Pulp Fiction [5]\nWhy it matches: Hitmen Jules Winnfield and Vincent Vega go to an apartment to retrieve a briefcase for their boss, gangster Marsellus Wallace [5]. After the shooting, Jules declaims a biblical passage before killing Brett [5].",
-      "answer": "Movie: Pulp Fiction [5]\nWhy it matches: Hitmen Jules Winnfield and Vincent Vega go to an apartment to retrieve a briefcase for their boss, gangster Marsellus Wallace [5]. After the shooting, Jules declaims a biblical passage before killing Brett [5].",
+      "raw_answer": "Movie: Pulp Fiction [5]\nWhy it matches: Hitmen Jules Winnfield and Vincent Vega go to an apartment to retrieve a briefcase for their boss, gangster Marsellus Wallace, and Jules shoots Brett's associate then declaims a Bible passage before killing Brett [5]. The diner scene where Jules recites the biblical passage again also matches [5].",
+      "answer": "Movie: Pulp Fiction [5]\nWhy it matches: Hitmen Jules Winnfield and Vincent Vega go to an apartment to retrieve a briefcase for their boss, gangster Marsellus Wallace, and Jules shoots Brett's associate then declaims a Bible passage before killing Brett [5]. The diner scene where Jules recites the biblical passage again also matches [5].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -339,8 +339,16 @@
       "query": "a simple guy sits on a bench telling his whole life story to strangers, he lived through a bunch of major historical events and even ran across the country",
       "expected_title": "Forrest Gump",
       "expected_doc_id": "https://en.wikipedia.org/wiki/Forrest_Gump",
-      "rank": 1,
+      "rank": 2,
       "retrieved": [
+        {
+          "title": "A Million to Juan",
+          "doc_id": "https://en.wikipedia.org/wiki/A_Million_to_Juan",
+          "chunk_uuids": [
+            "cfae3e55-df16-4e30-8556-1b2243ed4691",
+            "286b560e-4cdf-4845-ac76-2a2fb841428b"
+          ]
+        },
         {
           "title": "Forrest Gump",
           "doc_id": "https://en.wikipedia.org/wiki/Forrest_Gump",
@@ -366,31 +374,24 @@
           ]
         },
         {
-          "title": "Bridge to Terabithia",
-          "doc_id": "https://en.wikipedia.org/wiki/Bridge_to_Terabithia_(1985_film)",
+          "title": "It's a Big Country",
+          "doc_id": "https://en.wikipedia.org/wiki/It%27s_a_Big_Country",
           "chunk_uuids": [
-            "ed72c12a-66e6-47c9-b19c-6c19c2a4f802",
-            "ab5d7932-d1e2-4954-b2e7-a3b9c1dd23c2"
-          ]
-        },
-        {
-          "title": "Tuck Everlasting",
-          "doc_id": "https://en.wikipedia.org/wiki/Tuck_Everlasting_(1981_film)",
-          "chunk_uuids": [
-            "3c5d7f82-50cc-4da2-b693-47c073c4cbf0",
-            "b899ba52-340a-4e29-9f25-db48ac3bd8df"
+            "d96831b8-f6d2-4ff5-9fef-bacf3bbf2881",
+            "87ae1bbc-c41e-46ad-86cd-164d257f5f82"
           ]
         }
       ],
-      "raw_answer": "Movie: Forrest Gump [1]\nWhy it matches: The plot fragment describes Forrest Gump recounting his life story to strangers while sitting on a bench at a bus stop [1]. It also details his witnessing major historical events (Vietnam, ping pong diplomacy, Watergate) and his famous multi-year cross-country run that made him famous [1].",
-      "answer": "Movie: Forrest Gump [1]\nWhy it matches: The plot fragment describes Forrest Gump recounting his life story to strangers while sitting on a bench at a bus stop [1]. It also details his witnessing major historical events (Vietnam, ping pong diplomacy, Watergate) and his famous multi-year cross-country run that made him famous [1].",
+      "raw_answer": "Movie: Forrest Gump [2]\nWhy it matches: The source describes Forrest recounting his life to strangers at a bus stop bench in Savannah [2], witnessing major historical events like the Watergate scandal [2], and his famous multi-year cross-country run that made him famous [2].",
+      "answer": "Movie: Forrest Gump [2]\nWhy it matches: The source describes Forrest recounting his life to strangers at a bus stop bench in Savannah [2], witnessing major historical events like the Watergate scandal [2], and his famous multi-year cross-country run that made him famous [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
-        1,
-        1,
-        1
+        2,
+        2,
+        2,
+        2
       ],
       "valid_citations": true,
       "correct_source": true
@@ -444,8 +445,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: The Lion King [3]\nWhy it matches: The source describes Scar, the king's younger brother, murdering Mufasa and blaming Simba, who then flees the kingdom [3]. Simba grows up in exile before eventually returning to confront Scar and take his rightful place as king [3].",
-      "answer": "Movie: The Lion King [3]\nWhy it matches: The source describes Scar, the king's younger brother, murdering Mufasa and blaming Simba, who then flees the kingdom [3]. Simba grows up in exile before eventually returning to confront Scar and take his rightful place as king [3].",
+      "raw_answer": "Movie: The Lion King [3]\nWhy it matches: The plot describes Scar coveting the throne, killing King Mufasa, and convincing young Simba it was his fault so he flees the kingdom [3]. Simba later returns as a young adult to confront Scar and take his rightful place as king [3].",
+      "answer": "Movie: The Lion King [3]\nWhy it matches: The plot describes Scar coveting the throne, killing King Mufasa, and convincing young Simba it was his fault so he flees the kingdom [3]. Simba later returns as a young adult to confront Scar and take his rightful place as king [3].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -463,22 +464,22 @@
       "query": "toys come alive when nobody is around, with a cowboy and a space ranger as the main characters",
       "expected_title": "Toy Story",
       "expected_doc_id": "https://en.wikipedia.org/wiki/Toy_Story",
-      "rank": 1,
+      "rank": 2,
       "retrieved": [
-        {
-          "title": "Toy Story",
-          "doc_id": "https://en.wikipedia.org/wiki/Toy_Story",
-          "chunk_uuids": [
-            "9749e5d5-dbab-4fe5-9db6-e0407e7ecb58",
-            "2d747ae0-c57f-44a1-9a9d-ee2c761cf8b7"
-          ]
-        },
         {
           "title": "Dolls",
           "doc_id": "https://en.wikipedia.org/wiki/Dolls_(1987_film)",
           "chunk_uuids": [
             "d9c4a999-633d-4e04-8c68-37794c1c948b",
             "24991053-327e-4e8a-ab1b-aadae3ee3ddc"
+          ]
+        },
+        {
+          "title": "Toy Story",
+          "doc_id": "https://en.wikipedia.org/wiki/Toy_Story",
+          "chunk_uuids": [
+            "9749e5d5-dbab-4fe5-9db6-e0407e7ecb58",
+            "2d747ae0-c57f-44a1-9a9d-ee2c761cf8b7"
           ]
         },
         {
@@ -505,15 +506,14 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Toy Story [1]\nWhy it matches: The user's description matches the plot of Toy Story, where toys are living things who pretend to be lifeless when humans are present [1], and the main characters are the cowboy doll Sheriff Woody and the space ranger action figure Buzz Lightyear [1].",
-      "answer": "Movie: Toy Story [1]\nWhy it matches: The user's description matches the plot of Toy Story, where toys are living things who pretend to be lifeless when humans are present [1], and the main characters are the cowboy doll Sheriff Woody and the space ranger action figure Buzz Lightyear [1].",
+      "raw_answer": "Movie: Toy Story [2]\nWhy it matches: The plot describes toys that secretly come alive, with cowboy doll Woody and space ranger Buzz Lightyear as the main characters [2].",
+      "answer": "Movie: Toy Story [2]\nWhy it matches: The plot describes toys that secretly come alive, with cowboy doll Woody and space ranger Buzz Lightyear as the main characters [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
-        1,
-        1,
-        1
+        2,
+        2
       ],
       "valid_citations": true,
       "correct_source": true
@@ -565,13 +565,12 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Finding Nemo [4]\nWhy it matches: Marlin the clownfish's son Nemo is captured by a scuba diver and taken from the reef [4], and the dad journeys with Dory — meeting sharks, reading the diver's mask address \"42 Wallaby Way, Sydney,\" and searching for his missing son [4].",
-      "answer": "Movie: Finding Nemo [4]\nWhy it matches: Marlin the clownfish's son Nemo is captured by a scuba diver and taken from the reef [4], and the dad journeys with Dory — meeting sharks, reading the diver's mask address \"42 Wallaby Way, Sydney,\" and searching for his missing son [4].",
+      "raw_answer": "Movie: Finding Nemo [4]\nWhy it matches: The plot describes clownfish Marlin whose son Nemo is captured by a scuba diver, and Marlin crosses the ocean (with Dory) to find him [4].",
+      "answer": "Movie: Finding Nemo [4]\nWhy it matches: The plot describes clownfish Marlin whose son Nemo is captured by a scuba diver, and Marlin crosses the ocean (with Dory) to find him [4].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
-        4,
         4,
         4
       ],
@@ -598,8 +597,8 @@
           "title": "Return to Oz",
           "doc_id": "https://en.wikipedia.org/wiki/Return_to_Oz",
           "chunk_uuids": [
-            "698b2f48-1f5d-466b-a41c-4a68d3eba613",
-            "65303711-1e34-42f4-acfd-3ff426f8ed1d"
+            "65303711-1e34-42f4-acfd-3ff426f8ed1d",
+            "698b2f48-1f5d-466b-a41c-4a68d3eba613"
           ]
         },
         {
@@ -627,12 +626,13 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Shrek [1]\nWhy it matches: The plot fragment describes Shrek, a green ogre, who travels with a talking Donkey to rescue Princess Fiona from a castle tower guarded by a dragon [1].",
-      "answer": "Movie: Shrek [1]\nWhy it matches: The plot fragment describes Shrek, a green ogre, who travels with a talking Donkey to rescue Princess Fiona from a castle tower guarded by a dragon [1].",
+      "raw_answer": "Movie: Shrek [1]\nWhy it matches: The plot describes Shrek, a green ogre, who travels with a talking Donkey to rescue Princess Fiona from a castle tower guarded by a dragon [1]. Details like the exile of fairytale creatures to his swamp and Lord Farquaad compelling them to rescue Fiona also fit the description [1].",
+      "answer": "Movie: Shrek [1]\nWhy it matches: The plot describes Shrek, a green ogre, who travels with a talking Donkey to rescue Princess Fiona from a castle tower guarded by a dragon [1]. Details like the exile of fairytale creatures to his swamp and Lord Farquaad compelling them to rescue Fiona also fit the description [1].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
+        1,
         1,
         1
       ],
@@ -653,6 +653,14 @@
           "chunk_uuids": [
             "e7b96622-c64c-4d6b-a281-92792afad6ff",
             "4cd9fb2a-d2bd-4eac-9664-741954b768e9"
+          ]
+        },
+        {
+          "title": "The Long, Long Trailer",
+          "doc_id": "https://en.wikipedia.org/wiki/The_Long,_Long_Trailer",
+          "chunk_uuids": [
+            "aec0d229-85d4-485d-97cd-94a22a944381",
+            "74a3d895-4cff-4f9e-9000-91fe112c38d6"
           ]
         },
         {
@@ -678,22 +686,18 @@
             "6a81d5e3-3c3e-4bd0-aa33-b28b382f52a9",
             "8297f2be-428c-4852-a73a-ea584d79b8c5"
           ]
-        },
-        {
-          "title": "11:14",
-          "doc_id": "https://en.wikipedia.org/wiki/11:14",
-          "chunk_uuids": [
-            "411e6fcd-7272-4a4c-8b63-1ff636069eed"
-          ]
         }
       ],
-      "raw_answer": "I could not find this movie in the provided sources.",
-      "answer": "I could not find this movie in the provided sources.",
-      "refused": true,
+      "raw_answer": "Movie: Back to the Future Part III [1]\nWhy it matches: This is the only source in the context featuring Marty McFly and the DeLorean time machine, including Marty traveling back in time to 1955 in the DeLorean [1]. However, this source describes the third film, in which Marty is sent to 1885 rather than the 1950s parents-romance plot you describe, so the exact movie you remember (the original Back to the Future) does not appear in the provided sources.",
+      "answer": "Movie: Back to the Future Part III [1]\nWhy it matches: This is the only source in the context featuring Marty McFly and the DeLorean time machine, including Marty traveling back in time to 1955 in the DeLorean [1]. However, this source describes the third film, in which Marty is sent to 1885 rather than the 1950s parents-romance plot you describe, so the exact movie you remember (the original Back to the Future) does not appear in the provided sources.",
+      "refused": false,
       "contract_ok": true,
       "uncertain": false,
-      "citations": [],
-      "valid_citations": false,
+      "citations": [
+        1,
+        1
+      ],
+      "valid_citations": true,
       "correct_source": false
     },
     {
@@ -801,8 +805,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Memento [2]\nWhy it matches: The description fits Leonard Shelby, who has anterograde amnesia — the inability to form new memories after an attack in which his wife was raped and strangled [2]. He conducts his own investigation into the killer using a system of notes, Polaroid photos, and tattoos [2].",
-      "answer": "Movie: Memento [2]\nWhy it matches: The description fits Leonard Shelby, who has anterograde amnesia — the inability to form new memories after an attack in which his wife was raped and strangled [2]. He conducts his own investigation into the killer using a system of notes, Polaroid photos, and tattoos [2].",
+      "raw_answer": "Movie: Memento [2]\nWhy it matches: The source describes Leonard Shelby, an insurance investigator with anterograde amnesia who \"is unable to store recent memories\" after an attack [2]. He conducts his own investigation into his wife's attacker using \"a convoluted system of notes, Polaroid photos, and tattoos\" [2], exactly as you describe.",
+      "answer": "Movie: Memento [2]\nWhy it matches: The source describes Leonard Shelby, an insurance investigator with anterograde amnesia who \"is unable to store recent memories\" after an attack [2]. He conducts his own investigation into his wife's attacker using \"a convoluted system of notes, Polaroid photos, and tattoos\" [2], exactly as you describe.",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -862,8 +866,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: The Sixth Sense [2]\nWhy it matches: The plot describes nine-year-old Cole Sear, a boy who sees ghosts (\"I see dead people\"), and child psychologist Malcolm Crowe who becomes dedicated to helping him [2]. Cole even learns to use his gift to aid ghosts with unfinished business [2].",
-      "answer": "Movie: The Sixth Sense [2]\nWhy it matches: The plot describes nine-year-old Cole Sear, a boy who sees ghosts (\"I see dead people\"), and child psychologist Malcolm Crowe who becomes dedicated to helping him [2]. Cole even learns to use his gift to aid ghosts with unfinished business [2].",
+      "raw_answer": "Movie: The Sixth Sense [2]\n\nWhy it matches: It features nine-year-old Cole Sear, a boy haunted by ghosts, who is helped by child psychologist Dr. Malcolm Crowe [2]. Cole's famous confession \"I see dead people\" and Crowe's efforts to help him communicate with the spirits match the description exactly [2].",
+      "answer": "Movie: The Sixth Sense [2]\n\nWhy it matches: It features nine-year-old Cole Sear, a boy haunted by ghosts, who is helped by child psychologist Dr. Malcolm Crowe [2]. Cole's famous confession \"I see dead people\" and Crowe's efforts to help him communicate with the spirits match the description exactly [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -922,8 +926,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: The Truman Show [2]\nWhy it matches: Truman Burbank lives in the artificial town of Seahaven Island, where all residents are actors and thousands of cameras broadcast his life around the clock [2]. He gradually notices unusual events and becomes suspicious that \"his reality is fake\" [2], exactly matching your description.",
-      "answer": "Movie: The Truman Show [2]\nWhy it matches: Truman Burbank lives in the artificial town of Seahaven Island, where all residents are actors and thousands of cameras broadcast his life around the clock [2]. He gradually notices unusual events and becomes suspicious that \"his reality is fake\" [2], exactly matching your description.",
+      "raw_answer": "Movie: The Truman Show [2]\nWhy it matches: The description of a man living in an artificial \"perfect\" town whose life is secretly broadcast with cameras, with residents played by actors, exactly matches the plot of The Truman Show — Truman Burbank lives in Seahaven Island inside a dome created by producer Christof, with all residents as actors [2]. It ends with him trying to escape by boat and discovering the dome wall [2].",
+      "answer": "Movie: The Truman Show [2]\nWhy it matches: The description of a man living in an artificial \"perfect\" town whose life is secretly broadcast with cameras, with residents played by actors, exactly matches the plot of The Truman Show — Truman Burbank lives in Seahaven Island inside a dome created by producer Christof, with all residents as actors [2]. It ends with him trying to escape by boat and discovering the dome wall [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -981,8 +985,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: The Silence of the Lambs [1]\nWhy it matches: The plot features FBI trainee Starling visiting the imprisoned serial killer Hannibal Lecter, who is held in a cage-like cell, and exchanging information with him via \"quid pro quo\" to identify Buffalo Bill, the killer still at large [1]. Details like the case files, the ongoing interviews, and the hunt for the active killer match your description directly [1].",
-      "answer": "Movie: The Silence of the Lambs [1]\nWhy it matches: The plot features FBI trainee Starling visiting the imprisoned serial killer Hannibal Lecter, who is held in a cage-like cell, and exchanging information with him via \"quid pro quo\" to identify Buffalo Bill, the killer still at large [1]. Details like the case files, the ongoing interviews, and the hunt for the active killer match your description directly [1].",
+      "raw_answer": "Movie: The Silence of the Lambs [1]\nWhy it matches: FBI trainee Clarice Starling interviews the imprisoned cannibal serial killer Hannibal Lecter, hoping his insight will help catch the killer \"Buffalo Bill\" [1]. Lecter demands quid pro quo exchanges and anagrams in return for information on the still-active murderer [1].",
+      "answer": "Movie: The Silence of the Lambs [1]\nWhy it matches: FBI trainee Clarice Starling interviews the imprisoned cannibal serial killer Hannibal Lecter, hoping his insight will help catch the killer \"Buffalo Bill\" [1]. Lecter demands quid pro quo exchanges and anagrams in return for information on the still-active murderer [1].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -1006,8 +1010,8 @@
           "title": "Groundhog Day",
           "doc_id": "https://en.wikipedia.org/wiki/Groundhog_Day_(film)",
           "chunk_uuids": [
-            "07406d49-2089-43f7-b645-7bca326673c5",
-            "7e051d09-a34a-4a54-97e4-a390ca601a97"
+            "7e051d09-a34a-4a54-97e4-a390ca601a97",
+            "07406d49-2089-43f7-b645-7bca326673c5"
           ]
         },
         {
@@ -1040,13 +1044,12 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Groundhog Day [1]\nWhy it matches: The plot describes weatherman Phil Connors covering the Groundhog Day festivities in the small town of Punxsutawney, then waking up to find the day repeating in a time loop only he is aware of [1]. His contempt for the assignment and small-town \"hicks\" matches the grumpy weatherman description [1].",
-      "answer": "Movie: Groundhog Day [1]\nWhy it matches: The plot describes weatherman Phil Connors covering the Groundhog Day festivities in the small town of Punxsutawney, then waking up to find the day repeating in a time loop only he is aware of [1]. His contempt for the assignment and small-town \"hicks\" matches the grumpy weatherman description [1].",
+      "raw_answer": "Movie: Groundhog Day [1]\nWhy it matches: It features weatherman Phil Connors, who travels to Punxsutawney to cover the Groundhog Day festival, and finds himself trapped in a time loop reliving the same day [1].",
+      "answer": "Movie: Groundhog Day [1]\nWhy it matches: It features weatherman Phil Connors, who travels to Punxsutawney to cover the Groundhog Day festival, and finds himself trapped in a time loop reliving the same day [1].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
-        1,
         1,
         1
       ],
@@ -1101,18 +1104,14 @@
           ]
         }
       ],
-      "raw_answer": "Movie: E.T. the Extra-Terrestrial [1]\nWhy it matches: A young boy (Elliott) discovers a stranded alien, hides it at home with help from his siblings [1], and helps build a device to \"phone home\" while government agents eventually invade the house searching for it [1].",
-      "answer": "Movie: E.T. the Extra-Terrestrial [1]\nWhy it matches: A young boy (Elliott) discovers a stranded alien, hides it at home with help from his siblings [1], and helps build a device to \"phone home\" while government agents eventually invade the house searching for it [1].",
-      "refused": false,
+      "raw_answer": "I could not find this movie in the provided sources.",
+      "answer": "I could not find this movie in the provided sources.",
+      "refused": true,
       "contract_ok": true,
       "uncertain": false,
-      "citations": [
-        1,
-        1,
-        1
-      ],
-      "valid_citations": true,
-      "correct_source": true
+      "citations": [],
+      "valid_citations": false,
+      "correct_source": false
     },
     {
       "query_id": "q19",
@@ -1134,8 +1133,8 @@
           "title": "Rocky",
           "doc_id": "https://en.wikipedia.org/wiki/Rocky",
           "chunk_uuids": [
-            "9dab6c9a-e48e-4014-95c5-c14abc1805bb",
-            "7110e8e1-5f31-4e3c-9345-0b30a36d9639"
+            "7110e8e1-5f31-4e3c-9345-0b30a36d9639",
+            "9dab6c9a-e48e-4014-95c5-c14abc1805bb"
           ]
         },
         {
@@ -1162,12 +1161,13 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Rocky [2]\nWhy it matches: The plot features Rocky Balboa, an underdog boxer from a Philadelphia neighborhood, who unexpectedly gets a title shot against heavyweight champion Apollo Creed after the scheduled opponent is injured [2]. This matches your description of an underdog from a rough area getting a surprise chance at the champ.",
-      "answer": "Movie: Rocky [2]\nWhy it matches: The plot features Rocky Balboa, an underdog boxer from a Philadelphia neighborhood, who unexpectedly gets a title shot against heavyweight champion Apollo Creed after the scheduled opponent is injured [2]. This matches your description of an underdog from a rough area getting a surprise chance at the champ.",
+      "raw_answer": "Movie: Rocky [2]\nWhy it matches: Rocky Balboa is an aspiring southpaw boxer from an Italian neighborhood of Philadelphia who unexpectedly gets a chance to fight heavyweight world champion Apollo Creed when Creed's scheduled opponent drops out [2]. Creed gives a local unknown contender a shot purely to spice up the Bicentennial bout, making the underdog's title fight the central premise [2].",
+      "answer": "Movie: Rocky [2]\nWhy it matches: Rocky Balboa is an aspiring southpaw boxer from an Italian neighborhood of Philadelphia who unexpectedly gets a chance to fight heavyweight world champion Apollo Creed when Creed's scheduled opponent drops out [2]. Creed gives a local unknown contender a shot purely to spice up the Bicentennial bout, making the underdog's title fight the central premise [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
+        2,
         2,
         2
       ],
@@ -1222,13 +1222,12 @@
           ]
         }
       ],
-      "raw_answer": "Movie: WALL-E [3]\nWhy it matches: The source describes WALL-E, a robot trash compactor left alone on abandoned, garbage-covered Earth, who discovers a seedling and then meets EVE, a probe robot he becomes infatuated with despite her initial hostility [3]. This matches the description of a little robot falling in love with a shiny new robot [3].",
-      "answer": "Movie: WALL-E [3]\nWhy it matches: The source describes WALL-E, a robot trash compactor left alone on abandoned, garbage-covered Earth, who discovers a seedling and then meets EVE, a probe robot he becomes infatuated with despite her initial hostility [3]. This matches the description of a little robot falling in love with a shiny new robot [3].",
+      "raw_answer": "Movie: WALL-E [3]\nWhy it matches: The plot describes WALL-E, a robot trash compactor left alone on an abandoned, garbage-covered Earth who becomes infatuated with the newly arrived probe EVE [3].",
+      "answer": "Movie: WALL-E [3]\nWhy it matches: The plot describes WALL-E, a robot trash compactor left alone on an abandoned, garbage-covered Earth who becomes infatuated with the newly arrived probe EVE [3].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
-        3,
         3,
         3
       ],
@@ -1283,15 +1282,15 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Coco [3]\nWhy it matches: The user's description matches Miguel, a 12-year-old Mexican boy in Santa Cecilia who dreams of becoming a musician despite his family's ban on music [3]. After stealing Ernesto de la Cruz's guitar, he becomes cursed and is transported to the Land of the Dead during the Day of the Dead, where he must receive a family blessing to return to the Land of the Living before sunrise [3].",
-      "answer": "Movie: Coco [3]\nWhy it matches: The user's description matches Miguel, a 12-year-old Mexican boy in Santa Cecilia who dreams of becoming a musician despite his family's ban on music [3]. After stealing Ernesto de la Cruz's guitar, he becomes cursed and is transported to the Land of the Dead during the Day of the Dead, where he must receive a family blessing to return to the Land of the Living before sunrise [3].",
+      "raw_answer": "Movie: Coco [3]\nWhy it matches: Miguel, a 12-year-old Mexican boy who secretly dreams of being a musician, is cursed for stealing a guitar and travels to the Land of the Dead during the Day of the Dead [3]. Alternatives: The Book of Life [4].",
+      "answer": "Movie: Coco [3]\nWhy it matches: Miguel, a 12-year-old Mexican boy who secretly dreams of being a musician, is cursed for stealing a guitar and travels to the Land of the Dead during the Day of the Dead [3]. Alternatives: The Book of Life [4].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
         3,
         3,
-        3
+        4
       ],
       "valid_citations": true,
       "correct_source": true
@@ -1345,8 +1344,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Interstellar [2]\nWhy it matches: The plot describes crop blights and dust storms threatening humanity's survival on Earth, and former NASA pilot Cooper leaving his family—saying goodbye to his daughter Murphy and giving her his wristwatch—to pilot the Endurance through a wormhole near Saturn to evaluate potentially habitable planets [2].",
-      "answer": "Movie: Interstellar [2]\nWhy it matches: The plot describes crop blights and dust storms threatening humanity's survival on Earth, and former NASA pilot Cooper leaving his family—saying goodbye to his daughter Murphy and giving her his wristwatch—to pilot the Endurance through a wormhole near Saturn to evaluate potentially habitable planets [2].",
+      "raw_answer": "Movie: Interstellar [2]\nWhy it matches: In the mid-21st century, crop blights and dust storms threaten humanity's survival, and former NASA pilot Cooper must leave his daughter Murphy and family to pilot the Endurance through a wormhole near Saturn, searching for habitable planets [2].",
+      "answer": "Movie: Interstellar [2]\nWhy it matches: In the mid-21st century, crop blights and dust storms threaten humanity's survival, and former NASA pilot Cooper must leave his daughter Murphy and family to pilot the Endurance through a wormhole near Saturn, searching for habitable planets [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -1464,8 +1463,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Ratatouille [2]\nWhy it matches: The plot describes Remy, a rat with refined taste and smell who dreams of cooking, and how he guides Linguini \"like a marionette by pulling on his hair while hidden under Linguini's toque\" [2]. This directly matches your memory of a rodent genius cook controlling a young man's hands from under his chef hat.",
-      "answer": "Movie: Ratatouille [2]\nWhy it matches: The plot describes Remy, a rat with refined taste and smell who dreams of cooking, and how he guides Linguini \"like a marionette by pulling on his hair while hidden under Linguini's toque\" [2]. This directly matches your memory of a rodent genius cook controlling a young man's hands from under his chef hat.",
+      "raw_answer": "Movie: Ratatouille [2]\nWhy it matches: The plot describes Remy, a rat with refined taste who dreams of being a cook, and specifically that \"Remy guides Linguini like a marionette by pulling on his hair while hidden under Linguini's toque\" in the kitchen [2].",
+      "answer": "Movie: Ratatouille [2]\nWhy it matches: The plot describes Remy, a rat with refined taste who dreams of being a cook, and specifically that \"Remy guides Linguini like a marionette by pulling on his hair while hidden under Linguini's toque\" in the kitchen [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -1580,8 +1579,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Jumanji [3]\nWhy it matches: A boy finds a board game called \"Jumanji\" after following tribal drumbeats [3]. Later rolls release monkeys, a lion, Van Pelt (a big-game hunter), and a stampede of animals that overrun the town, with Van Pelt chasing the players until the game is finally won and everything is reversed [3].",
-      "answer": "Movie: Jumanji [3]\nWhy it matches: A boy finds a board game called \"Jumanji\" after following tribal drumbeats [3]. Later rolls release monkeys, a lion, Van Pelt (a big-game hunter), and a stampede of animals that overrun the town, with Van Pelt chasing the players until the game is finally won and everything is reversed [3].",
+      "raw_answer": "Movie: Jumanji [3]\nWhy it matches: The plot shows a 1969 boy finding a board game called \"Jumanji\" after following \"the sound of tribal drumbeats\" [3]. Later, rolls release a swarm of mosquitoes, a troop of monkeys, a lion, and \"a big-game hunter, Van Pelt,\" followed by \"a stampede of various animals\" that overrun the mansion and town [3].",
+      "answer": "Movie: Jumanji [3]\nWhy it matches: The plot shows a 1969 boy finding a board game called \"Jumanji\" after following \"the sound of tribal drumbeats\" [3]. Later, rolls release a swarm of mosquitoes, a troop of monkeys, a lion, and \"a big-game hunter, Van Pelt,\" followed by \"a stampede of various animals\" that overrun the mansion and town [3].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -1640,8 +1639,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Big [4]\nWhy it matches: Josh Baskin wakes up transformed into a 30-year-old man after making a wish to be \"big\" at a Zoltar machine [4]. He gets a job at MacMillan Toy Company and impresses the owner by playing a duet on a giant foot-operated electronic keyboard at FAO Schwarz [4].",
-      "answer": "Movie: Big [4]\nWhy it matches: Josh Baskin wakes up transformed into a 30-year-old man after making a wish to be \"big\" at a Zoltar machine [4]. He gets a job at MacMillan Toy Company and impresses the owner by playing a duet on a giant foot-operated electronic keyboard at FAO Schwarz [4].",
+      "raw_answer": "Movie: Big [4]\nWhy it matches: Josh Baskin wishes to be \"big\" via the Zoltar machine and wakes up as a 30-year-old [4]. He works at MacMillan Toy Company and impresses the owner by playing \"Heart and Soul\" and \"Chopsticks\" with him on a foot-operated electronic keyboard at FAO Schwarz [4].",
+      "answer": "Movie: Big [4]\nWhy it matches: Josh Baskin wishes to be \"big\" via the Zoltar machine and wakes up as a 30-year-old [4]. He works at MacMillan Toy Company and impresses the owner by playing \"Heart and Soul\" and \"Chopsticks\" with him on a foot-operated electronic keyboard at FAO Schwarz [4].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -1701,8 +1700,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: The Terminal [2]\nWhy it matches: The source describes Viktor Navorski, a traveler who becomes stateless after a civil war in Krakozhia invalidates his passport, forcing him to settle in at the airport terminal for nine months [2]. This matches the user's memory of Tom Hanks' character living in an airport because he can't enter the U.S. or go home [2].",
-      "answer": "Movie: The Terminal [2]\nWhy it matches: The source describes Viktor Navorski, a traveler who becomes stateless after a civil war in Krakozhia invalidates his passport, forcing him to settle in at the airport terminal for nine months [2]. This matches the user's memory of Tom Hanks' character living in an airport because he can't enter the U.S. or go home [2].",
+      "raw_answer": "Movie: The Terminal [2]\nWhy it matches: Viktor Navorski finds himself stateless after a civil war and is not allowed to enter the U.S. or return home, so he settles in the airport terminal for nine months [2]. He befriends airport employees and travelers and works at the airport, being paid under the table after remodeling a wall, which matches the detail about earning money for food [2].",
+      "answer": "Movie: The Terminal [2]\nWhy it matches: Viktor Navorski finds himself stateless after a civil war and is not allowed to enter the U.S. or return home, so he settles in the airport terminal for nine months [2]. He befriends airport employees and travelers and works at the airport, being paid under the table after remodeling a wall, which matches the detail about earning money for food [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -1821,8 +1820,8 @@
           ]
         }
       ],
-      "raw_answer": "Movie: Her [5]\nWhy it matches: Theodore Twombly, a lonely man going through a divorce, falls in love with his phone's AI operating system, Samantha, who talks with him [5]. He later discovers she is simultaneously conversing with thousands of other people, which greatly upsets him [5].",
-      "answer": "Movie: Her [5]\nWhy it matches: Theodore Twombly, a lonely man going through a divorce, falls in love with his phone's AI operating system, Samantha, who talks with him [5]. He later discovers she is simultaneously conversing with thousands of other people, which greatly upsets him [5].",
+      "raw_answer": "Movie: Her [5]\nWhy it matches: Theodore, a lonely man going through a divorce, purchases a female-voiced AI operating system named Samantha and falls in love with her [5]. He later discovers she is simultaneously talking with—and in love with—thousands of other people before she departs with the other OSes [5].",
+      "answer": "Movie: Her [5]\nWhy it matches: Theodore, a lonely man going through a divorce, purchases a female-voiced AI operating system named Samantha and falls in love with her [5]. He later discovers she is simultaneously talking with—and in love with—thousands of other people before she departs with the other OSes [5].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -1884,12 +1883,13 @@
         }
       ],
       "chunk_coverage": 1.0,
-      "raw_answer": "Movie: Legally Blonde [5]\nWhy it matches: Elle Woods is a rich, popular fashion merchandising student who loves pink, and after her boyfriend Warner breaks up saying she's \"not serious enough,\" she enrolls in Harvard Law School to win him back [5]. At the end, she wins a murder case by cross-examining Chutney about her perm, using her hair-care knowledge to expose the faulty alibi [5].",
-      "answer": "Movie: Legally Blonde [5]\nWhy it matches: Elle Woods is a rich, popular fashion merchandising student who loves pink, and after her boyfriend Warner breaks up saying she's \"not serious enough,\" she enrolls in Harvard Law School to win him back [5]. At the end, she wins a murder case by cross-examining Chutney about her perm, using her hair-care knowledge to expose the faulty alibi [5].",
+      "raw_answer": "Movie: Legally Blonde [5]\nWhy it matches: Elle Woods is a fashion merchandising student who loves pink and is seen as unserious when her boyfriend Warner dumps her [5]. She enrolls at Harvard Law expressly to win him back [5], and ultimately wins a murder trial by proving hair-perm facts exposed Chutney's lie, getting all charges dismissed [5].",
+      "answer": "Movie: Legally Blonde [5]\nWhy it matches: Elle Woods is a fashion merchandising student who loves pink and is seen as unserious when her boyfriend Warner dumps her [5]. She enrolls at Harvard Law expressly to win him back [5], and ultimately wins a murder trial by proving hair-perm facts exposed Chutney's lie, getting all charges dismissed [5].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
+        5,
         5,
         5,
         5
@@ -1947,14 +1947,12 @@
         }
       ],
       "chunk_coverage": 0.5,
-      "raw_answer": "Movie: Up [2]\nWhy it matches: The source describes Carl (a widower) and Russell taking flight with balloons, meeting Dug, \"a Golden Retriever named Dug, who wears a special collar that allows him to speak\" [2], and the villain being Charles Muntz, an explorer Carl idolized, who captures Kevin and battles them on his dirigible [2]. The opening with Carl's life with Ellie and her death is reflected in the scrapbook and the house fulfilling his promise to Ellie at Paradise Falls [2].",
-      "answer": "Movie: Up [2]\nWhy it matches: The source describes Carl (a widower) and Russell taking flight with balloons, meeting Dug, \"a Golden Retriever named Dug, who wears a special collar that allows him to speak\" [2], and the villain being Charles Muntz, an explorer Carl idolized, who captures Kevin and battles them on his dirigible [2]. The opening with Carl's life with Ellie and her death is reflected in the scrapbook and the house fulfilling his promise to Ellie at Paradise Falls [2].",
+      "raw_answer": "Movie: Up [2]\nWhy it matches: The plot describes Carl's life with Ellie, her death, Russell (the chubby kid) flying the house, a Golden Retriever named Dug who speaks through a special collar, and the villain Charles Muntz, the explorer Carl admired [2].",
+      "answer": "Movie: Up [2]\nWhy it matches: The plot describes Carl's life with Ellie, her death, Russell (the chubby kid) flying the house, a Golden Retriever named Dug who speaks through a special collar, and the villain Charles Muntz, the explorer Carl admired [2].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
-        2,
-        2,
         2,
         2
       ],
@@ -2010,13 +2008,12 @@
         }
       ],
       "chunk_coverage": 1.0,
-      "raw_answer": "Movie: Cast Away [1]\nWhy it matches: The plot describes Chuck Noland surviving a plane crash and washing up alone on an island [1]. His only companion is a Wilson volleyball he talks to for four years, and it floats away during his raft escape, leaving him in tears [1]. When he returns, he learns Kelly has married someone else [1].",
-      "answer": "Movie: Cast Away [1]\nWhy it matches: The plot describes Chuck Noland surviving a plane crash and washing up alone on an island [1]. His only companion is a Wilson volleyball he talks to for four years, and it floats away during his raft escape, leaving him in tears [1]. When he returns, he learns Kelly has married someone else [1].",
+      "raw_answer": "Movie: Cast Away [1]\nWhy it matches: The plot describes Chuck Noland surviving a plane crash and living alone on an uninhabited island for four years, befriending a Wilson volleyball he talks to [1]. He loses Wilson at sea and collapses in tears, and upon returning home finds that Kelly has married someone else [1].",
+      "answer": "Movie: Cast Away [1]\nWhy it matches: The plot describes Chuck Noland surviving a plane crash and living alone on an uninhabited island for four years, befriending a Wilson volleyball he talks to [1]. He loses Wilson at sea and collapses in tears, and upon returning home finds that Kelly has married someone else [1].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
       "citations": [
-        1,
         1,
         1,
         1
@@ -2072,8 +2069,8 @@
         }
       ],
       "chunk_coverage": 1.0,
-      "raw_answer": "Movie: Shutter Island [3]\nWhy it matches: The plot describes U.S. Marshal \"Teddy\" Daniels arriving at Ashecliffe Hospital for the criminally insane on an island just before a storm cuts off return to the mainland [3]. The twist matches: Daniels is actually Andrew Laeddis, a patient, and the whole investigation was staged by the staff to break his delusion [3].",
-      "answer": "Movie: Shutter Island [3]\nWhy it matches: The plot describes U.S. Marshal \"Teddy\" Daniels arriving at Ashecliffe Hospital for the criminally insane on an island just before a storm cuts off return to the mainland [3]. The twist matches: Daniels is actually Andrew Laeddis, a patient, and the whole investigation was staged by the staff to break his delusion [3].",
+      "raw_answer": "Movie: Shutter Island [3]\nWhy it matches: U.S. Marshal Teddy Daniels and partner Chuck Aule travel to the Ashecliffe Hospital for the criminally insane on an island in Boston Harbor, arriving just before a storm prevents their return [3]. The staff are confrontational, everything seems staged, and the twist is that Daniels is actually Andrew Laeddis, a patient, with the whole investigation designed as a role-play to break his delusions—including his partner being Dr. Sheehan in disguise [3].",
+      "answer": "Movie: Shutter Island [3]\nWhy it matches: U.S. Marshal Teddy Daniels and partner Chuck Aule travel to the Ashecliffe Hospital for the criminally insane on an island in Boston Harbor, arriving just before a storm prevents their return [3]. The staff are confrontational, everything seems staged, and the twist is that Daniels is actually Andrew Laeddis, a patient, with the whole investigation designed as a role-play to break his delusions—including his partner being Dr. Sheehan in disguise [3].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -2094,19 +2091,19 @@
       "rank": 3,
       "retrieved": [
         {
-          "title": "Don't Be Afraid of the Dark",
-          "doc_id": "https://en.wikipedia.org/wiki/Don%27t_Be_Afraid_of_the_Dark_(1973_film)",
-          "chunk_uuids": [
-            "3802682e-8e34-422f-9623-498d307e1dff",
-            "d7d0c5d0-c560-43d3-a4b5-57db5e60d8c1"
-          ]
-        },
-        {
           "title": "Hyde and Go Tweet",
           "doc_id": "https://en.wikipedia.org/wiki/Hyde_and_Go_Tweet",
           "chunk_uuids": [
             "aec3b9c1-fd94-4892-a7c8-2a131550268e",
             "ca2a6398-4905-4c1b-9e2e-c3d4dae3f074"
+          ]
+        },
+        {
+          "title": "Don't Be Afraid of the Dark",
+          "doc_id": "https://en.wikipedia.org/wiki/Don%27t_Be_Afraid_of_the_Dark_(1973_film)",
+          "chunk_uuids": [
+            "3802682e-8e34-422f-9623-498d307e1dff",
+            "d7d0c5d0-c560-43d3-a4b5-57db5e60d8c1"
           ]
         },
         {
@@ -2134,8 +2131,8 @@
         }
       ],
       "chunk_coverage": 0.3333333333333333,
-      "raw_answer": "Movie: Monsters, Inc. [3]\nWhy it matches: The plot describes Monstropolis being powered by the screams of human children harvested by scarers through doors that activate portals to children's bedroom closets [3]. A small girl (Boo) enters the factory through an activated door, and Sulley and Mike try to send her back home [3]. While the fragment shown does not explicitly narrate the laugh-powered ending, all the core details the user remembers—the closet doors, screams as electricity, and the toddler sneaking into the monster world—come directly from this source [3].",
-      "answer": "Movie: Monsters, Inc. [3]\nWhy it matches: The plot describes Monstropolis being powered by the screams of human children harvested by scarers through doors that activate portals to children's bedroom closets [3]. A small girl (Boo) enters the factory through an activated door, and Sulley and Mike try to send her back home [3]. While the fragment shown does not explicitly narrate the laugh-powered ending, all the core details the user remembers—the closet doors, screams as electricity, and the toddler sneaking into the monster world—come directly from this source [3].",
+      "raw_answer": "Movie: Monsters, Inc. [3]\nWhy it matches: The plot describes Monstropolis being powered by the screams of human children, which monsters harvest through doors that open into children's bedroom closets [3]. A small girl (Boo) enters the factory through an activated door and is smuggled back home [3], and Sulley and Mike ultimately make children laugh instead of scream, matching the ending you remember [3].",
+      "answer": "Movie: Monsters, Inc. [3]\nWhy it matches: The plot describes Monstropolis being powered by the screams of human children, which monsters harvest through doors that open into children's bedroom closets [3]. A small girl (Boo) enters the factory through an activated door and is smuggled back home [3], and Sulley and Mike ultimately make children laugh instead of scream, matching the ending you remember [3].",
       "refused": false,
       "contract_ok": true,
       "uncertain": false,
@@ -2198,13 +2195,18 @@
         }
       ],
       "chunk_coverage": 0.0,
-      "raw_answer": "I could not find this movie in the provided sources.",
-      "answer": "I could not find this movie in the provided sources.",
-      "refused": true,
+      "raw_answer": "Movie: Titanic [1]\nWhy it matches: The described film is the one set aboard the sinking Titanic, which is the subject of source [1]. However, I should note that the plot fragment in [1] describes a different version of the Titanic story (a young vagrant, a missionary, a criminal crewman), and does not specifically mention a rich girl engaged to a jerk, a poor painter, the frame story of an elderly woman recounting events, or the jewel thrown into the sea. Based on the ship and context, Titanic [1] is the best match available in the provided sources.",
+      "answer": "Movie: Titanic [1]\nWhy it matches: The described film is the one set aboard the sinking Titanic, which is the subject of source [1]. However, I should note that the plot fragment in [1] describes a different version of the Titanic story (a young vagrant, a missionary, a criminal crewman), and does not specifically mention a rich girl engaged to a jerk, a poor painter, the frame story of an elderly woman recounting events, or the jewel thrown into the sea. Based on the ship and context, Titanic [1] is the best match available in the provided sources.",
+      "refused": false,
       "contract_ok": true,
       "uncertain": false,
-      "citations": [],
-      "valid_citations": false,
+      "citations": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "valid_citations": true,
       "correct_source": false
     },
     {
@@ -2272,19 +2274,19 @@
       "rank": null,
       "retrieved": [
         {
-          "title": "Inland Empire",
-          "doc_id": "https://en.wikipedia.org/wiki/Inland_Empire_(film)",
-          "chunk_uuids": [
-            "6194ffbf-2b3f-4778-a94c-21ec580a6231",
-            "60dfbaab-58fa-48b6-8195-29315d59a784"
-          ]
-        },
-        {
           "title": "The One",
           "doc_id": "https://en.wikipedia.org/wiki/The_One_(2001_film)",
           "chunk_uuids": [
             "eea0eb85-6784-4c0d-8e95-39a8dab82922",
             "05d19636-0e52-460e-ad28-da0b1bae5c7f"
+          ]
+        },
+        {
+          "title": "Inland Empire",
+          "doc_id": "https://en.wikipedia.org/wiki/Inland_Empire_(film)",
+          "chunk_uuids": [
+            "6194ffbf-2b3f-4778-a94c-21ec580a6231",
+            "60dfbaab-58fa-48b6-8195-29315d59a784"
           ]
         },
         {
@@ -2311,7 +2313,7 @@
           ]
         }
       ],
-      "raw_answer": "I could not find this movie in the provided sources.",
+      "raw_answer": "I could not find this movie in the provided sources.\n\n(The description strongly resembles *Everything Everywhere All at Once*, but that title does not appear in the Context. Source [1], *The One*, shares only the multiverse/jumping-between-selves element, but its plot concerns a male sheriff's deputy hunted by his alternate selves, not an IRS audit or a laundromat owner, so I cannot identify your movie from these sources [1].)",
       "answer": "I could not find this movie in the provided sources.",
       "refused": true,
       "contract_ok": true,

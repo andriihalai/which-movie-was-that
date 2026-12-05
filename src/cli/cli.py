@@ -105,6 +105,15 @@ def answer_query(user_query: str, top_k: int = MAX_CHUNKS) -> str:
     return run_rag(user_query, top_k).answer
 
 
+def format_found_movies(sources: list[Source]) -> str:
+    """The movies the model saw, numbered as in its citations: "[1] Title (2 chunks)"."""
+    if not sources:
+        return "\nSources: nothing found."
+    lines = [f"  [{i}] {s.title} ({len(s.chunk_uuids)} chunk{'s' if len(s.chunk_uuids) != 1 else ''})"
+             for i, s in enumerate(sources, start=1)]
+    return "\nSources:\n" + "\n".join(lines)
+
+
 def run_cli():
     print(f"Which Movie Was That? (model: {OLLAMA_MODEL} @ {OLLAMA_URL})")
     while True:
@@ -119,7 +128,9 @@ def run_cli():
             break
 
         try:
-            print(answer_query(user_query))
+            result = run_rag(user_query)
+            print(result.answer)
+            print(format_found_movies(result.sources))
         except (ollama.ResponseError, httpx.HTTPError, ConnectionError) as e:
             print(f"Model error: {e}")
 
